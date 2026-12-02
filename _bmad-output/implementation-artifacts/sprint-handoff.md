@@ -27,3 +27,31 @@
 原始记录：[C 初验](https://github.com/doublej1943/lab-equipment-booking/pull/4#issuecomment-7196368867) · [C 独立复测](https://github.com/doublej1943/lab-equipment-booking/pull/6#issuecomment-7236986897) · [A 最终复核](https://github.com/doublej1943/lab-equipment-booking/pull/6#issuecomment-7237088927) · [需求负责人批准](https://github.com/doublej1943/lab-equipment-booking/pull/6#issuecomment-7315561336)。
 
 组长审核实际排期及状态；C 提供余下 Story 的证据对应关系或待办；B 在修复完成、收到独立复测或组长确认后，按真实日期提交状态变化。可用 `git log --follow -- _bmad-output/implementation-artifacts/sprint-status.yaml` 查看每次更新。
+
+## B 已提交审核的更新（2026-12-03）
+
+初版状态提交为 `15abe00`。`7c8eb2d` 补充全字段历史比对与异常留样；`8acb1d8` 在写请求中断后等待同轮请求结束，再检查终态并清理该轮时段。35 项回归完成后，3.8、4.5 从 in-progress 更新为 review。当前为 2 个 done、19 个 review；四个 Epic 均为 in-progress。两版 YAML 均通过仓库脚本校验，`valid: true`、`problems: []`。首次建档与本次状态变化可沿 Git 历史分别查到。
+
+| 项目 | B 实际执行和结果 |
+| --- | --- |
+| 修复前的对照 | 对 `5233cb9` 归档副本执行 `python -m pytest -q tests/test_load_evidence.py --tb=short`，探针取自 `7c8eb2d`。3 项均按预期失败：同数量改写历史后仍进入下一轮；POST 中断时当前轮缺失；GET 中断时没有结果文件。 |
+| 修复后的全量回归 | 在 `8acb1d8` 执行 `python -m pytest -q tests --tb=short`，35/35 通过，239.29 秒。50 轮各有 20 个等待、1 次 303、19 次正常冲突、1 条 Confirmed；每轮清理后以及读取结束时，1000 条历史的全部字段摘要与基线一致。1000/1000 个正式读取响应正确，重算第 950 个耗时为 **522.59 ms**。 |
+| 故障证据 | 保持总数并修改一条历史能被检出。单个写工作线程异常时保留其他 19 个原始样本，检查并清理其时段；单个读工作线程在第 2 个请求前异常时保留 951 个已完成样本，部分批次的 P95 留空。 |
+| 启动及环境 | `python -m tools.verify_runtime` 通过，锁文件匹配 60/60，数据库 17.12、Asia/Shanghai、READ COMMITTED，HTTP 与连接复用通过。另以临时开发库执行 Alembic、文件导入和 Waitress 启动，核实管理员创建设备及用户预约。运行命令见[启动说明](../../docs/development-runtime.md#供组长整合到根-readme-的启动入口)。 |
+
+B 本机 Windows 应用控制对锁定原生驱动报 WinError 4551。以上补充运行显式使用 `PSYCOPG_IMPL=python`、Psycopg 3.2.10 及 EDB libpq 17.12，并把已核验的 EDB bin 放在当前进程 PATH 首位。首次受限的回环连接报 10013（基础测试 1 项通过、3 项环境错误），允许本机回环后 4/4 通过。原始锁定驱动的运行记录属于原产品提交；本次 PR 尚未对外发布。
+
+**请 C 复测**：在正式 Windows 锁定环境检出测试提交 `8acb1d8`，使用新的证据目录，运行全部测试或先运行 `python -m pytest -q tests/test_load.py tests/test_load_evidence.py --tb=short`。请核对逐轮摘要、失败批次的已完成样本数、安全清理及完整读取的 P95，注明驱动实现和提交。请组长确认两次 Sprint 的实际归属和各 Story 尚需补签的范围。B 收到真实结论后再更新 YAML。
+
+[B 的原始样本及逐用例结果](b-selftest-8acb1d8.zip) 内含 `baseline/results.json` 的修复前失败记录、`full/` 的完整请求和事务样本及 `probes/` 的三个故障对照。压缩包 SHA-256 为 `315b7b336cc500b7c1e05f08d48269b95a7306b77879376bb2d118ab1903adea`。该包仅保存合成身份代号、状态、计时及摘要。
+
+## 给组长的 Decision Log 原始材料
+
+| B 开发/拆分稿中的处理 | 人工意见、理由与落地证据 |
+| --- | --- |
+| `3515fc1` 的初稿把设备列表性能与核心流程完整性关联。 | C 指出 SM-02 需要登录、选槽、创建、取消和冲突的端到端证据；B 在 `8bacfa7` 修订追溯表。[C 原意见](https://github.com/doublej1943/lab-equipment-booking/pull/4#discussion_r4662609525) |
+| 初稿对分页上限和 409 的表述使实现边界不清。 | A 要求仅限制 page_size，并区分特定唯一索引冲突和其他技术故障；B 在 `8bacfa7` 修订。已在历史 Decision Log 记录，可直接引用。[A 原意见](https://github.com/doublej1943/lab-equipment-booking/pull/4#issuecomment-7092039611) |
+| B 在 `8bacfa7` 中将故障回归 E2E-05 作为关闭授权矩阵的前置。 | C 指出两者是独立验收，B 在 `f54d1a6` 分开证据关联。[C 原意见](https://github.com/doublej1943/lab-equipment-booking/pull/4#issuecomment-7158419208) |
+| B 的实现 `25ed45b` 使用内部设备 ID 表示冲突设备。 | C 用目录业务编号复现并提出修改；B 在 `93b137d` 改用同次锁定读取的 Device.code，补测本人重复和跨用户占用。C 独立复测后确认 12/12。[问题](https://github.com/doublej1943/lab-equipment-booking/pull/4#issuecomment-7196368867) · [复测](https://github.com/doublej1943/lab-equipment-booking/pull/6#issuecomment-7236986897) |
+
+上述材料关联 Git 和角色评审账号。是否计入课程“人工否决/实质修改 AI 输出”，由组长对照当时保存的会话和人工参与记录判定；同一条已有记录不重复计数。

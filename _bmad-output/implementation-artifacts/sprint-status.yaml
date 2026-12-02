@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-03-2026 00:19
-last_updated: 12-03-2026 00:19
+last_updated: 12-03-2026 00:34
 project: LabBooking
 project_key: NOKEY
 tracking_system: file-system
@@ -57,7 +57,7 @@ development_status:
   3-5-锁后检查并取消本人预约: review
   3-6-验证设备-创建和取消的真实竞争及时间边界: review
   3-7-区分确定失败与提交结果未知: review
-  3-8-正式验证-nfr-01-的逐轮并发一致性: in-progress
+  3-8-正式验证-nfr-01-的逐轮并发一致性: review
   epic-3-retrospective: optional
 
   epic-4: in-progress
@@ -65,5 +65,5 @@ development_status:
   4-2-识别停用设备未来受影响预约: review
   4-3-受限读取具体预约协调详情: review
   4-4-完成-nfr-03-授权正反配对与-csrf-验证: done
-  4-5-正式验证-nfr-02-完整设备列表性能: in-progress
+  4-5-正式验证-nfr-02-完整设备列表性能: review
   epic-4-retrospective: optional

@@ -83,6 +83,19 @@ $env:LABBOOKING_PG_BIN = Join-Path $env:LOCALAPPDATA 'LabBookingPrep\edb-verifie
 
 记录提交号、Windows 版本、解释器路径、环境名、锁文件比对结果、数据库版本/排序规则/时区、两次 HTTP 校验、CSS/SVG 和密码正反例结果。如实记录失败步骤及修复。将记录附在开发准备 PR 即可。真实密码、哈希、数据库口令均无需提交。
 
+## 供组长整合到根 README 的启动入口
+
+以下链接在本文件内可直接使用；整合到仓库根目录时，链接前加 `docs/development-runtime.md`。
+
+1. Windows x64 按[重建环境](#重建环境)安装锁定依赖并核验 PostgreSQL 17.12 的 EDB 发行包。日常启动需要先有正在运行的 PostgreSQL 实例；仅解压 bin 目录即可运行自动测试。
+2. 按[启动完整应用](#启动完整应用)创建普通角色、维护角色和独立开发/测试库。配置私有连接串后运行 `python -m alembic upgrade head`，用 `python -m alembic current` 确认版本为 0002。
+3. 在仓库外准备合成的 admin 和 user 账号，用下文的 `init-users` 命令导入。回环 HTTP 配置就绪后启动 Waitress，打开 `http://127.0.0.1:8080/login`。管理员新增可用设备 `DEMO-01`，普通用户选择未来日期 AM，预约后从“我的预约”核对该编号。
+4. 按[一次运行全部验证](#一次运行全部验证)设置数据库程序及证据目录，再运行环境检查与 pytest。重复实验使用新目录，保留失败批次。
+
+2026-12-03，B 在本机临时 PostgreSQL 17.12 开发库实际执行上述迁移、从私有 UTF-8 文件导入 3 个合成账号、移除维护连接后启动 Waitress，并完成管理员新增设备和普通用户预约、查看历史。临时端口由系统分配。锁文件核验为 60/60；本机采用 Psycopg 3.2.10 的 Python 实现及 EDB libpq 17.12 完成补充回归。课程锁定的 psycopg-c 运行证据见上述环境基线的 CI 和 C 独立记录。
+
+常见阻塞：连接串的主机、端口、库名须一致，迁移和运行角色须不同；测试库名称不能与开发库相同。回环 HTTP 登录后反复跳回登录页时，检查 `LABBOOKING_TRANSPORT=local-http`。若 Windows 报 WinError 4551 或应用控制拦截原生库，应记录驱动实现和错误，并使用能运行锁定组件的受管 Windows 环境复验；锁定环境的既有结果见 [Windows CI](https://github.com/doublej1943/lab-equipment-booking/actions/runs/45851793399)。临时库已启动但连接报 10013 时，检查运行环境是否允许本机回环访问。
+
 ## 启动完整应用
 
 从仓库根目录激活锁定环境。首次使用时，在 PostgreSQL 17.12 的 psql 管理会话中为开发、测试准备独立数据库并交互设置口令。
@@ -134,6 +147,7 @@ python -m waitress --listen=127.0.0.1:8080 --call labbooking:create_app
 
 ```powershell
 git rev-parse HEAD
+$env:LABBOOKING_TEST_COMMIT = git rev-parse HEAD
 $env:LABBOOKING_EVIDENCE_DIR = Join-Path $env:TEMP ('labbooking-evidence-' + [guid]::NewGuid())
 python -m tools.verify_runtime
 if ($LASTEXITCODE -ne 0) { throw '运行环境验证失败' }
