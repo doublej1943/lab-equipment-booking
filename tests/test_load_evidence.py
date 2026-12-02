@@ -63,6 +63,7 @@ def test_worker_failure_keeps_completed_samples(lab, monkeypatch, tmp_path, phas
         # Exercise the read workers directly; the write failure is tested separately.
         monkeypatch.setattr(load, "create_round", lambda *args: None)
     monkeypatch.setattr(load, "measured", interrupt_one_worker)
+    baseline = load.history_signature(lab)
     try:
         with pytest.raises(RuntimeError, match="injected worker interruption"):
             load.test_load_profiles(lab)
@@ -70,6 +71,9 @@ def test_worker_failure_keeps_completed_samples(lab, monkeypatch, tmp_path, phas
             report = json.loads((tmp_path / "nfr-01.json").read_text(encoding="utf-8"))
             samples = report["rounds"][0]["samples"]
             assert len({s["actor"] for s in samples}) == len(samples) == 19
+            assert report["rounds"][0]["final"] == ["Confirmed"]
+            assert report["rounds"][0]["after_cleanup"] == 0
+            assert load.history_signature(lab) == baseline
         else:
             report = json.loads((tmp_path / "nfr-02.json").read_text(encoding="utf-8"))
             samples = report["samples"]

@@ -6,7 +6,7 @@ import os
 import platform
 import re
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from datetime import date, timedelta
 from http.cookies import SimpleCookie
@@ -163,27 +163,32 @@ def create_round(lab, workers, clients, observer, record, device, user):
                     (CAST(:day AS date)+TIME '08:00') AT TIME ZONE 'Asia/Shanghai',
                     (CAST(:day AS date)+TIME '12:00') AT TIME ZONE 'Asia/Shanghai')
         """), params)
-        futures = [workers.submit(book, client) for client in clients]
-        deadline = time.monotonic()+7
-        while record["sql_waiters"] < 20 and time.monotonic() < deadline:
-            count = observer.scalar(text("""
-                SELECT count(*) FROM pg_stat_activity WHERE datname=current_database()
-                AND usename=current_user AND state='active' AND wait_event_type='Lock'
-                AND query ILIKE 'INSERT INTO bookings%' AND cardinality(pg_blocking_pids(pid))>0
-            """))
-            record["sql_waiters"] = max(record["sql_waiters"], count)
-            if record["sql_waiters"] < 20:
-                time.sleep(0.01)
-        gate.rollback()
+        futures = []
+        try:
+            for client in clients:
+                futures.append(workers.submit(book, client))
+            deadline = time.monotonic()+7
+            while record["sql_waiters"] < 20 and time.monotonic() < deadline:
+                count = observer.scalar(text("""
+                    SELECT count(*) FROM pg_stat_activity WHERE datname=current_database()
+                    AND usename=current_user AND state='active' AND wait_event_type='Lock'
+                    AND query ILIKE 'INSERT INTO bookings%' AND cardinality(pg_blocking_pids(pid))>0
+                """))
+                record["sql_waiters"] = max(record["sql_waiters"], count)
+                if record["sql_waiters"] < 20:
+                    time.sleep(0.01)
+        finally:
+            gate.rollback()
+            wait(futures)
+            # This exact slot was empty before the gate. All participating requests have stopped.
+            with gate.begin():
+                slot = "device_id=:device AND booking_date=:day AND slot='AM'"
+                record["final"] = list(gate.scalars(text(f"SELECT status FROM bookings WHERE {slot}"), params))
+                gate.execute(text(f"DELETE FROM bookings WHERE {slot}"), params)
+                clean = gate.scalar(text(f"SELECT count(*) FROM bookings WHERE {slot}"), params)
+            record["after_cleanup"] = clean
     for job in futures:
-        job.result(timeout=35)
-    with lab.maintenance.begin() as conn:
-        rows = conn.execute(text("SELECT id,status FROM bookings WHERE device_id=:device "
-                                 "AND booking_date=:day AND slot='AM'"), params).all()
-        record["final"] = [r.status for r in rows]
-        conn.execute(text("DELETE FROM bookings WHERE device_id=:device AND booking_date=:day AND slot='AM'"), params)
-        clean = conn.scalar(text("SELECT count(*) FROM bookings WHERE device_id=:device AND booking_date=:day"), params)
-    record["after_cleanup"] = clean
+        job.result()
 
 
 def test_load_profiles(system):
