@@ -1,0 +1,278 @@
+--- starter/labbooking/devices/routes.py
++++ X-first/labbooking/devices/routes.py
+@@ -1 +1 @@
+-from flask import Blueprint, render_template
++from flask import Blueprint, flash, redirect, render_template, request, url_for
+@@ -3 +3 @@
+-from labbooking.web import access
++from labbooking.web import access, field
+@@ -13,0 +14,15 @@
++
++
++@devices.get("/admin/devices/new")
++@access("admin")
++def new_device(actor):
++    return render_template("device_new.html", role=actor.role)
++
++
++@devices.post("/admin/devices")
++@access("admin")
++def create_device(actor):
++    services.create(actor, code=field(request.form, "code"), name=field(request.form, "name"),
++                    location=field(request.form, "location"), status=field(request.form, "status"))
++    flash("设备已新增。", "device-created")
++    return redirect(url_for("devices.catalog"), code=303)
+--- starter/labbooking/devices/services.py
++++ X-first/labbooking/devices/services.py
+@@ -1,0 +2 @@
++from labbooking.errors import Conflict, Invalid, write_transaction
+@@ -3,0 +5,4 @@
++
++
++class DeviceCodeConflict(Conflict):
++    pass
+@@ -9,0 +15,25 @@
++
++
++def _validate_text(value, label, limit):
++    if not isinstance(value, str) or not value.strip():
++        raise Invalid(f"请输入{label}。")
++    if "\x00" in value or len(value) > limit:
++        raise Invalid(f"{label}格式无效，最多 {limit} 个字符。")
++
++
++def create(actor, *, code, name, location, status):
++    actor.require("admin")
++    _validate_text(code, "设备编号", 64)
++    if code != code.strip():
++        raise Invalid("设备编号首尾不能有空白。")
++    _validate_text(name, "设备名称", 128)
++    _validate_text(location, "设备位置", 128)
++    if status not in ("Available", "Disabled"):
++        raise Invalid("请选择有效的设备状态。")
++
++    with write_transaction(
++        "无法确认设备是否已新增，请先查看设备目录核实。",
++        unique_name="uq_devices_code",
++        make_conflict=lambda: DeviceCodeConflict("设备编号已存在。"),
++    ):
++        db.session.add(Device(code=code, name=name, location=location, status=status))
+--- starter/labbooking/templates/device_new.html
++++ X-first/labbooking/templates/device_new.html
+@@ -0,0 +1,31 @@
++{% extends "base.html" %}
++{% block title %}新增设备{% endblock %}
++{% block content %}
++<section class="panel form-panel">
++  <h1>新增设备</h1>
++  <form class="stack" method="post" action="{{ url_for('devices.create_device') }}">
++    {{ token() }}
++    <label>设备编号
++      <input name="code" required>
++      <small>最多 64 个字符，首尾不能有空白。</small>
++    </label>
++    <label>名称
++      <input name="name" required>
++    </label>
++    <label>位置
++      <input name="location" required>
++    </label>
++    <label>状态
++      <select name="status" required>
++        <option value="" disabled selected>请选择状态</option>
++        <option value="Available">启用</option>
++        <option value="Disabled">停用</option>
++      </select>
++    </label>
++    <div class="actions">
++      <button type="submit">新增设备</button>
++      <a href="{{ url_for('devices.catalog') }}">返回设备目录</a>
++    </div>
++  </form>
++</section>
++{% endblock %}
+--- starter/labbooking/templates/devices.html
++++ X-first/labbooking/templates/devices.html
+@@ -2,0 +3,4 @@
++{% if role == "admin" %}<a class="button" href="{{ url_for('devices.new_device') }}">新增设备</a>{% endif %}
++{% for message in get_flashed_messages(category_filter=["device-created"]) %}
++<p class="notice" role="status">{{ message }}</p>
++{% endfor %}
+--- starter/tests/test_device_create.py
++++ X-first/tests/test_device_create.py
+@@ -0,0 +1,175 @@
++from concurrent.futures import ThreadPoolExecutor
++from queue import Queue
++from threading import Event
++from time import monotonic, sleep
++
++import pytest
++from sqlalchemy import event
++
++from labbooking.actor import Actor
++from labbooking.devices import services
++from labbooking.errors import Forbidden
++from labbooking.extensions import db
++from tests.support import csrf
++
++
++NEW_DEVICE = "/admin/devices/new"
++CREATE_DEVICE = "/admin/devices"
++
++
++def device_form(**overrides):
++    return dict(code="MiXeD-设备 / α", name="显微镜", location="实验室 A", status="Available") | overrides
++
++
++def device_rows(system, code):
++    return system.rows(
++        "SELECT id, code, name, location, status FROM devices WHERE code=:code", code=code
++    )
++
++
++@pytest.mark.parametrize("status", ["Available", "Disabled"])
++def test_create_device_redirects_and_displays_committed_row(system, status):
++    manager, _ = system.client("manager")
++    assert NEW_DEVICE in manager.get("/devices").text
++    form = manager.get(NEW_DEVICE)
++    assert form.status_code == 200
++    assert f'action="{CREATE_DEVICE}"' in form.text
++    fields = device_form(
++        code=f"{status}-" + "仪" * (63 - len(status)),
++        name="镜" * 128,
++        location="室" * 128,
++        status=status,
++    )
++
++    response = manager.post(CREATE_DEVICE, data=fields | {"csrf_token": csrf(form)})
++
++    assert response.status_code == 303
++    assert response.headers["Location"] == "/devices"
++    row, = device_rows(system, fields["code"])
++    assert row["id"] > 0
++    assert {key: row[key] for key in fields} == fields
++    catalog = manager.get(response.headers["Location"])
++    assert catalog.status_code == 200
++    assert "设备已新增。" in catalog.text
++    assert all(value in catalog.text for value in fields.values())
++    assert "设备已新增。" not in manager.get("/devices").text
++    reader, _ = system.client("reader")
++    assert fields["code"] in reader.get("/devices").text
++
++
++@pytest.mark.parametrize(("key", "value"), [
++    ("code", None), ("code", ""), ("code", " "), ("code", " D"),
++    ("code", "D\u3000"), ("code", "x" * 65), ("code", "A\x00B"),
++    ("name", None), ("name", "\t \n"), ("name", "x" * 129),
++    ("location", None), ("location", "\u3000"), ("location", "x" * 129),
++    ("status", None), ("status", ""), ("status", "available"),
++])
++def test_invalid_device_input_writes_nothing(system, key, value):
++    manager, token = system.client("manager")
++    fields = device_form(csrf_token=token)
++    if value is None:
++        del fields[key]
++    else:
++        fields[key] = value
++    before = system.rows("SELECT * FROM devices ORDER BY id")
++
++    response = manager.post(CREATE_DEVICE, data=fields)
++
++    assert response.status_code == 400
++    assert "设备已新增。" not in manager.get("/devices").text
++    assert system.rows("SELECT * FROM devices ORDER BY id") == before
++
++
++def test_disabled_code_stays_unique_and_case_is_preserved(system):
++    manager, token = system.client("manager")
++    fields = device_form(status="Disabled", csrf_token=token)
++    assert manager.post(CREATE_DEVICE, data=fields).status_code == 303
++    original = device_rows(system, fields["code"])
++    manager.get("/devices")
++
++    response = manager.post(CREATE_DEVICE, data=fields | {"name": "重复提交", "status": "Available"})
++
++    assert response.status_code == 409
++    assert "设备编号已存在。" in response.text
++    assert device_rows(system, fields["code"]) == original
++    assert "设备已新增。" not in manager.get("/devices").text
++    case_variant = fields | {"code": fields["code"].lower()}
++    assert manager.post(CREATE_DEVICE, data=case_variant).status_code == 303
++    row, = device_rows(system, case_variant["code"])
++    assert row["id"] != original[0]["id"]
++    assert (row["code"], row["name"], row["location"]) == (
++        case_variant["code"], fields["name"], fields["location"]
++    )
++
++
++def test_create_device_requires_admin_and_csrf(system):
++    anonymous, anonymous_token = system.client()
++    reader, reader_token = system.client("reader")
++    manager, manager_token = system.client("manager")
++    fields = device_form(code="权限测试")
++    before = system.rows("SELECT * FROM devices ORDER BY id")
++
++    login_redirect = anonymous.get(NEW_DEVICE)
++    assert login_redirect.status_code == 302 and login_redirect.headers["Location"] == "/login"
++    assert anonymous.post(CREATE_DEVICE, data=fields | {"csrf_token": anonymous_token}).status_code == 401
++    assert NEW_DEVICE not in reader.get("/devices").text
++    assert reader.get(NEW_DEVICE).status_code == 403
++    assert reader.post(CREATE_DEVICE, data=fields | {"csrf_token": reader_token}).status_code == 403
++    assert manager.post(CREATE_DEVICE, data=fields).status_code == 400
++    with pytest.raises(Forbidden):
++        services.create(Actor(id=1, role="user"), **fields)
++    assert system.rows("SELECT * FROM devices ORDER BY id") == before
++    assert manager.post(CREATE_DEVICE, data=fields | {"csrf_token": manager_token}).status_code == 303
++    assert len(device_rows(system, fields["code"])) == 1
++
++
++def test_concurrent_creation_for_same_code_has_one_committed_winner(system):
++    first, first_token = system.client("manager")
++    second, second_token = system.client("manager")
++    code = "并发-01"
++    first_form = device_form(code=code, name="第一请求", csrf_token=first_token)
++    second_form = device_form(code=code, name="第二请求", csrf_token=second_token)
++    winner_ready, contender_ready = Queue(), Queue()
++    release_winner = Event()
++    with system.app.app_context():
++        engine = db.engine
++
++    def hold_first_insert(conn, cursor, statement, params, context, executemany):
++        if statement.startswith("INSERT INTO devices") and params["name"] == first_form["name"]:
++            winner_ready.put(conn.connection.driver_connection.info.backend_pid)
++            assert release_winner.wait(15)
++
++    def record_contender(conn, cursor, statement, params, context, executemany):
++        if statement.startswith("INSERT INTO devices") and params["name"] == second_form["name"]:
++            contender_ready.put(conn.connection.driver_connection.info.backend_pid)
++
++    event.listen(engine, "after_cursor_execute", hold_first_insert)
++    event.listen(engine, "before_cursor_execute", record_contender)
++    try:
++        with ThreadPoolExecutor(max_workers=2) as requests:
++            try:
++                winner = requests.submit(first.post, CREATE_DEVICE, data=first_form)
++                winner_pid = winner_ready.get(timeout=5)
++                contender = requests.submit(second.post, CREATE_DEVICE, data=second_form)
++                contender_pid = contender_ready.get(timeout=5)
++                assert winner_pid != contender_pid
++                deadline = monotonic() + 5
++                while monotonic() < deadline:
++                    blockers, = system.rows("SELECT pg_blocking_pids(:pid) AS pids", pid=contender_pid)
++                    if winner_pid in blockers["pids"]:
++                        break
++                    sleep(0.02)
++                else:
++                    pytest.fail("第二个请求未在 PostgreSQL 内等待第一个请求")
++            finally:
++                release_winner.set()
++            assert winner.result(timeout=10).status_code == 303
++            response = contender.result(timeout=10)
++            assert response.status_code == 409
++            assert "设备编号已存在。" in response.text
++    finally:
++        event.remove(engine, "after_cursor_execute", hold_first_insert)
++        event.remove(engine, "before_cursor_execute", record_contender)
++
++    row, = device_rows(system, code)
++    assert row["name"] == first_form["name"]

@@ -1,0 +1,62 @@
+{
+  "X": {
+    "human_messages": [
+      {
+        "at": "2026-12-03T02:14:36.133000+08:00",
+        "event": "first_task"
+      },
+      {
+        "at": "2026-12-03T02:21:16.204000+08:00",
+        "event": "resume"
+      }
+    ],
+    "configurations": [
+      {
+        "at": "2026-12-03T02:14:36.125000+08:00",
+        "model": "gpt-6.2-sol",
+        "reasoning": "xhigh",
+        "sandbox": "workspace-write",
+        "approval": "on-request",
+        "workspace_is_user_home": true
+      },
+      {
+        "at": "2026-12-03T02:21:16.201000+08:00",
+        "model": "gpt-6.2-sol",
+        "reasoning": "xhigh",
+        "sandbox": "danger-full-access",
+        "approval": "never",
+        "workspace_is_user_home": true
+      }
+    ],
+    "workflow_renderer_invocations": 1,
+    "child_agent_count": 3,
+    "session_id": "01a237f6-fbc6-7921-a189-dea391c413da",
+    "host": "codex-tui",
+    "delivered": "2026-12-03T02:29:10.054000+08:00",
+    "elapsed_wall_seconds": 873.921
+  },
+  "Y": {
+    "human_messages": [
+      {
+        "at": "2026-12-03T02:14:13.646000+08:00",
+        "event": "first_task"
+      }
+    ],
+    "configurations": [
+      {
+        "at": "2026-12-03T02:14:13.640000+08:00",
+        "model": "gpt-6.2-sol",
+        "reasoning": "xhigh",
+        "sandbox": "workspace-write",
+        "approval": "on-request",
+        "workspace_is_user_home": true
+      }
+    ],
+    "workflow_renderer_invocations": 0,
+    "child_agent_count": 0,
+    "session_id": "01a237f6-514e-7591-b07d-61c60dc09cf3",
+    "host": "codex-tui",
+    "delivered": "2026-12-03T02:18:50.707000+08:00",
+    "elapsed_wall_seconds": 277.061
+  }
+}
