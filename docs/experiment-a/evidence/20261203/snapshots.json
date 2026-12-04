@@ -1,0 +1,33 @@
+{
+  "archives_sha256": {
+    "X-BMAD.zip": "b1e91569b40e583d3fa7ff18e874b599b089b50ba23d1d65a1bc74fd2a5dc541",
+    "Y-Direct.zip": "6278746a7376dfbc8fe15ad989150a6341a2a0ed42c5ce429e2d98ebc82e6e66",
+    "Y-Direct-updated.zip": "b87a0916d7bf1c5e7f4e6c0156b67aebda211fb74030eb6276ec1eab8959cc35"
+  },
+  "changed_files_sha256_normalized_lf": {
+    "X-first": {
+      "labbooking/devices/routes.py": "e72ea71a05487c86f61ad6c39732be92f96d81c9c91358f683bbcd221548fd29",
+      "labbooking/devices/services.py": "9ff67654affd03e275ece9b58d1d3fa2159be2631feb93c8f1e103aa6e930562",
+      "labbooking/templates/device_new.html": "fe55e83c8cba4b4cd06017d543d18ced47e7a352c9d7d2ddffbea986a59a11eb",
+      "labbooking/templates/devices.html": "32a8d359e47210212f4a6c2dcb7435ebe43d68c9eed208a9aa9f479e74529545",
+      "tests/test_device_create.py": "4cf93c8b7d932fa7b1a6558d58d59b6b3ad72c5e5558a582918a3a4e8f50c55b"
+    },
+    "X-final": {
+      "labbooking/devices/routes.py": "17cfbe463908d29925d011a862856230cda10ebfb9433192f435288852160cf2",
+      "labbooking/devices/services.py": "9ff67654affd03e275ece9b58d1d3fa2159be2631feb93c8f1e103aa6e930562",
+      "labbooking/templates/device_new.html": "fe55e83c8cba4b4cd06017d543d18ced47e7a352c9d7d2ddffbea986a59a11eb",
+      "labbooking/templates/devices.html": "daee0c90126374908190d47ab2b87a1d68fca4ee1be7ee2f7c4de65ace89612b",
+      "tests/test_device_create.py": "2ec92654c29eb12dd5c8442688d57ec4f9995ef892c2e5753649c6eb71ba4da4"
+    },
+    "Y-first": {
+      "labbooking/devices/routes.py": "330d837d2ad8df3bd1b66de1482b3a6444e2cab2424bcef1f3c7f4b9cf0ced45",
+      "labbooking/devices/services.py": "874032d309ac139fef6ff15b1a1e79fab2f363c33a93ab9eda2c45bf5374a36c",
+      "labbooking/templates/device_edit.html": "8f50391c7bc9d2623abcf3b8998d6169b5dea6ed186463e64dbe8c49bfc16bb4",
+      "labbooking/templates/devices.html": "030716d626f59b7254af0d37ef4b017226ed4d346e4271e0cd65f5bd17578ee4",
+      "tests/test_device_edit.py": "5b06cfac7a12a1b3fbebf8b20f4dc60b31c0aef045ffbf8b085c29850f077000"
+    }
+  },
+  "Y_delivered_archive_entries_matching": 42,
+  "X_first_provenance": "Starter ZIP plus the two exact source/test patches recorded before the initial review.",
+  "git_commit_hashes": null
+}

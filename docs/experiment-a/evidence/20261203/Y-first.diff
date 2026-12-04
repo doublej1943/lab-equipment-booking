@@ -1,0 +1,167 @@
+--- starter/labbooking/devices/routes.py
++++ Y-first/labbooking/devices/routes.py
+@@ -1 +1 @@
+-from flask import Blueprint, render_template
++from flask import Blueprint, redirect, render_template, request, url_for
+@@ -3 +3,2 @@
+-from labbooking.web import access
++from labbooking.errors import Invalid
++from labbooking.web import access, field
+@@ -13,0 +15,20 @@
++
++
++@devices.route("/devices/<int:device_id>/edit", methods=["GET", "POST"])
++@access("admin")
++def edit(actor, device_id):
++    error = None
++    if request.method == "POST":
++        try:
++            name = field(request.form, "name", "")
++            location = field(request.form, "location", "")
++            services.update_details(actor, device_id, name, location)
++        except Invalid as exc:
++            error = str(exc)
++        else:
++            return redirect(url_for("devices.catalog"), code=303)
++
++    device = services.get_for_edit(actor, device_id)
++    details = request.form if error else device
++    return render_template("device_edit.html", device=device, details=details,
++                           role=actor.role, error=error), 400 if error else 200
+--- starter/labbooking/devices/services.py
++++ Y-first/labbooking/devices/services.py
+@@ -1 +1,2 @@
+-from sqlalchemy import select
++from sqlalchemy import select, update
++from labbooking.errors import Invalid, Missing, write_transaction
+@@ -9,0 +11,26 @@
++
++
++def get_for_edit(actor, device_id):
++    actor.require("admin")
++    device = db.session.get(Device, device_id)
++    if device is None:
++        raise Missing("设备不存在。")
++    return device
++
++
++def update_details(actor, device_id, name, location):
++    actor.require("admin")
++    name = device_text(name, "设备名称", Device.name.type.length)
++    location = device_text(location, "设备位置", Device.location.type.length)
++    statement = (update(Device).where(Device.id == device_id)
++                 .values(name=name, location=location).returning(Device.id))
++    with write_transaction("暂时无法确认保存结果，请返回设备目录查看。"):
++        if db.session.execute(statement).scalar_one_or_none() is None:
++            raise Missing("设备不存在。")
++
++
++def device_text(value, label, max_length):
++    value = value.strip()
++    if not value or len(value) > max_length or "\x00" in value:
++        raise Invalid(f"{label}须填写有效文本，最多 {max_length} 个字符。")
++    return value
+--- starter/labbooking/templates/device_edit.html
++++ Y-first/labbooking/templates/device_edit.html
+@@ -0,0 +1,18 @@
++{% extends "base.html" %}
++{% block title %}编辑设备{% endblock %}
++{% block content %}
++<section class="panel form-panel">
++  <h1>编辑设备</h1>
++  <p>设备代码 {{ device.code }}</p>
++  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
++  <form class="stack" method="post" action="{{ url_for('devices.edit', device_id=device.id) }}">
++    {{ token() }}
++    <label>设备名称<input type="text" name="name" value="{{ details.name }}" required></label>
++    <label>设备位置<input type="text" name="location" value="{{ details.location }}" required></label>
++    <div class="actions">
++      <button type="submit">保存</button>
++      <a href="{{ url_for('devices.catalog') }}">取消</a>
++    </div>
++  </form>
++</section>
++{% endblock %}
+--- starter/labbooking/templates/devices.html
++++ Y-first/labbooking/templates/devices.html
+@@ -4,3 +4,6 @@
+-<table><thead><tr><th>设备代码</th><th>名称</th><th>位置</th><th>状态</th></tr></thead>
+-<tbody>{% for d in rows %}<tr><td>{{ d.code }}</td><td>{{ d.name }}</td><td>{{ d.location }}</td><td>{{ d.status }}</td></tr>
+-{% else %}<tr><td colspan="4">暂无设备。</td></tr>{% endfor %}</tbody></table>
++<table><thead><tr><th>设备代码</th><th>名称</th><th>位置</th><th>状态</th>
++{% if role == 'admin' %}<th>操作</th>{% endif %}</tr></thead>
++<tbody>{% for d in rows %}
++<tr><td>{{ d.code }}</td><td>{{ d.name }}</td><td>{{ d.location }}</td><td>{{ d.status }}</td>
++{% if role == 'admin' %}<td><a href="{{ url_for('devices.edit', device_id=d.id) }}" aria-label="编辑 {{ d.code }}">编辑</a></td>{% endif %}</tr>
++{% else %}<tr><td colspan="{{ 5 if role == 'admin' else 4 }}">暂无设备。</td></tr>{% endfor %}</tbody></table>
+--- starter/tests/test_device_edit.py
++++ Y-first/tests/test_device_edit.py
+@@ -0,0 +1,68 @@
++import pytest
++
++from tests.support import csrf
++
++
++def test_admin_edits_existing_device_and_returns_to_catalog(system):
++    device_id = system.device(status="Disabled")
++    before = system.rows("SELECT * FROM devices WHERE id=:id", id=device_id)[0]
++    client, _ = system.client("manager")
++    path = f"/devices/{device_id}/edit"
++
++    assert f'href="{path}"' in client.get("/devices").text
++    edit = client.get(path)
++    assert edit.status_code == 200
++    assert f'value="{before.name}"' in edit.text
++    assert f'value="{before.location}"' in edit.text
++
++    response = client.post(path, data={
++        "name": "  激光显微镜  ", "location": " 实验楼 302 ",
++        "code": "changed", "status": "Available", "csrf_token": csrf(edit),
++    })
++    assert response.status_code == 303
++    assert response.headers["Location"] == "/devices"
++    catalog = client.get(response.headers["Location"])
++    assert "激光显微镜" in catalog.text and "实验楼 302" in catalog.text
++    after = system.rows("SELECT * FROM devices WHERE id=:id", id=device_id)[0]
++    assert dict(after) == {**before, "name": "激光显微镜", "location": "实验楼 302"}
++
++
++@pytest.mark.parametrize("changes", [
++    {"name": "　 "}, {"location": "室" * 129}, {"name": None},
++    {"name": ["名称一", "名称二"]}, {"location": "实验室\x00"},
++])
++def test_invalid_edit_preserves_device(system, changes):
++    device_id = system.device()
++    before = system.rows("SELECT * FROM devices WHERE id=:id", id=device_id)
++    client, token = system.client("manager")
++    path = f"/devices/{device_id}/edit"
++
++    response = client.post(path, data={
++        "name": "新名称", "location": "新位置", **changes, "csrf_token": token,
++    })
++    assert response.status_code == 400
++    assert '<p class="notice" role="alert">' in response.text
++    assert system.rows("SELECT * FROM devices WHERE id=:id", id=device_id) == before
++
++
++def test_edit_enforces_access_and_handles_missing_device(system):
++    device_id = system.device()
++    before = system.rows("SELECT * FROM devices WHERE id=:id", id=device_id)
++    path = f"/devices/{device_id}/edit"
++    data = {"name": "新名称", "location": "新位置"}
++
++    reader, token = system.client("reader")
++    assert f'href="{path}"' not in reader.get("/devices").text
++    assert reader.get(path).status_code == 403
++    assert reader.post(path, data={**data, "csrf_token": token}).status_code == 403
++
++    guest, token = system.client()
++    assert guest.get(path).headers["Location"] == "/login"
++    assert guest.post(path, data={**data, "csrf_token": token}).status_code == 401
++
++    admin, token = system.client("manager")
++    assert admin.post(path, data=data).status_code == 400
++    missing = "/devices/0/edit"
++    assert admin.get(missing).status_code == 404
++    assert admin.post(missing, data={**data, "csrf_token": token}).status_code == 404
++    assert system.rows("SELECT * FROM devices WHERE id=:id", id=device_id) == before
