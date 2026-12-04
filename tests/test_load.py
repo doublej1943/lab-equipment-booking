@@ -12,9 +12,10 @@ from datetime import date, timedelta
 from http.cookies import SimpleCookie
 from pathlib import Path
 from secrets import token_urlsafe
-from threading import Barrier, Thread
+from threading import Barrier, Lock, Thread
 from urllib.parse import urlencode
 
+import pytest
 from sqlalchemy import text
 from waitress import create_server
 from labbooking.auth.services import preset_rows
@@ -98,7 +99,34 @@ def evidence(name, data):
     if directory:
         folder = Path(directory)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        (folder / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, default=str), encoding="utf-8")
+
+
+def sample_journal(name):
+    directory = os.environ.get("LABBOOKING_EVIDENCE_DIR")
+    lock = Lock()
+    path = Path(directory) / (name + ".jsonl") if directory else None
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("", encoding="utf-8")
+
+    def append(event, **fields):
+        if path:
+            with lock, path.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(dict(event=event, **fields), ensure_ascii=False) + "\n")
+
+    return append
+
+
+def test_sample_journal_preserves_completed_requests_on_interrupt(monkeypatch, tmp_path):
+    monkeypatch.setenv("LABBOOKING_EVIDENCE_DIR", str(tmp_path))
+    record = sample_journal("interrupted")
+    with pytest.raises(RuntimeError):
+        record("request", status=200)
+        record("request", status=0)
+        raise RuntimeError("interrupted after two samples")
+    path = tmp_path / "interrupted.jsonl"
+    assert [json.loads(row)["status"] for row in path.read_text(encoding="utf-8").splitlines()] == [200, 0]
 
 
 def measured(browser, method, path, form=None):
@@ -112,7 +140,7 @@ def measured(browser, method, path, form=None):
                 ms=(finish-start)/1_000_000), body
 
 
-def create_round(lab, workers, clients, observer, round_number, device, user):
+def create_round(lab, workers, clients, observer, round_number, device, user, record):
     day = date.fromisoformat(future(40)) + timedelta(days=round_number)
     barrier = Barrier(20, timeout=15)
     def book(client):
@@ -120,6 +148,7 @@ def create_round(lab, workers, clients, observer, round_number, device, user):
         result, body = measured(client, "POST", "/bookings", dict(csrf_token=client.token,
                                 booking_date=day.isoformat(), slot="AM", device_id=device))
         result["occupied"] = result["status"] == 409 and "时段已被预约" in body and str(day) in body
+        record("request", round=round_number, **result)
         return result
 
     params = dict(day=day, device=device, user=user)
@@ -129,6 +158,8 @@ def create_round(lab, workers, clients, observer, round_number, device, user):
             (SELECT 1 FROM bookings WHERE device_id=:device AND booking_date=:day AND slot='AM'
              AND status='Confirmed') FROM devices WHERE id=:device
         """), params)
+        record("precheck", round=round_number, device=device, date=day.isoformat(), slot="AM",
+               eligible_and_free=bool(free))
         assert free
         gate.execute(text("""
             INSERT INTO bookings(user_id,device_id,booking_date,slot,status,start_at,end_at)
@@ -148,6 +179,7 @@ def create_round(lab, workers, clients, observer, round_number, device, user):
             peak = max(peak, count)
             if peak < 20:
                 time.sleep(0.01)
+        record("comparison_gate", round=round_number, sql_waiters=peak)
         gate.rollback()
     samples = [f.result(timeout=35) for f in futures]
     with lab.maintenance.begin() as conn:
@@ -155,17 +187,24 @@ def create_round(lab, workers, clients, observer, round_number, device, user):
                                  "AND booking_date=:day AND slot='AM'"), params).all()
         conn.execute(text("DELETE FROM bookings WHERE device_id=:device AND booking_date=:day AND slot='AM'"), params)
         clean = conn.scalar(text("SELECT count(*) FROM bookings WHERE device_id=:device AND booking_date=:day"), params)
-    return dict(round=round_number, sql_waiters=peak, samples=samples, final=[r.status for r in rows],
-                after_cleanup=clean)
+    outcome = dict(round=round_number, sql_waiters=peak, samples=samples, final=[r.status for r in rows],
+                   after_cleanup=clean)
+    record("round_result", round=round_number, final=outcome["final"], after_cleanup=clean)
+    return outcome
 
 
 def test_load_profiles(system):
     from labbooking.extensions import db
 
     lab = system
+    record_bookings = sample_journal("nfr-01-requests")
+    record_reads = sample_journal("nfr-02-requests")
     accounts, password = seed(lab)
     assert lab.rows("SELECT count(*) AS n FROM devices")[0]["n"] == 100
-    assert lab.rows("SELECT count(*) AS n FROM bookings")[0]["n"] == 1000
+    history_query = "SELECT id,user_id,device_id,booking_date,slot,status,start_at,end_at FROM bookings ORDER BY id"
+    history_before = [dict(row) for row in lab.rows(history_query)]
+    assert len(history_before) == 1000
+    evidence("nfr-01-history-before", history_before)
     device = lab.rows("SELECT id FROM devices WHERE code='EQ-001'")[0]["id"]
     user = lab.rows("SELECT id FROM users WHERE username='reader'")[0]["id"]
     meta = dict(commit=os.getenv("GITHUB_SHA"), machine=platform.platform(), threads=24,
@@ -178,7 +217,7 @@ def test_load_profiles(system):
         with lab.app.app_context(), db.engine.connect().execution_options(isolation_level="AUTOCOMMIT") as observer:
             try:
                 for index in range(50):
-                    rounds.append(create_round(lab, workers, clients, observer, index, device, user))
+                    rounds.append(create_round(lab, workers, clients, observer, index, device, user, record_bookings))
             finally:
                 evidence("nfr-01", dict(environment=meta, rounds=rounds))
         # Login and one full preflight per client precede the measured reads.
@@ -199,6 +238,7 @@ def test_load_profiles(system):
                 result.update(sequence=sequence, correct=(
                     result["status"] == 200 and [(c,n,l,s) for n,c,l,s in rows] == expected
                     and phones == [accounts[index]["phone"]] and client.name in body))
+                record_reads("request", **result)
                 samples.append(result)
             return samples
         for group in workers.map(reads, range(20)):
@@ -211,6 +251,8 @@ def test_load_profiles(system):
         assert item["sql_waiters"] == 20 and item["final"] == ["Confirmed"] and item["after_cleanup"] == 0
         assert sum(r["status"] == 303 for r in item["samples"]) == 1
         assert sum(r["occupied"] for r in item["samples"]) == 19
-    assert lab.rows("SELECT count(*) AS n FROM bookings")[0]["n"] == 1000
+    history_after = [dict(row) for row in lab.rows(history_query)]
+    evidence("nfr-01-history-after", history_after)
+    assert history_after == history_before
     assert len(readings) == 1000 and all(row["correct"] for row in readings)
     assert p95 <= 1000
