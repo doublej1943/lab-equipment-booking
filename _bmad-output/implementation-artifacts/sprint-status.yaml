@@ -29,14 +29,14 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-03-2026 00:19
-last_updated: 12-03-2026 00:34
+last_updated: 12-04-2026 19:42
 project: LabBooking
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
   epic-1: in-progress
-  1-1-复现可运行的应用与隔离环境: done
+  1-1-复现可运行的应用与隔离环境: review
   1-2-安全初始化预设账号: review
   1-3-登录-登出并传递可信身份: review
   1-4-固定会话期限与浏览器安全配置: review
@@ -64,6 +64,6 @@ development_status:
   4-1-筛选并分页查询全部预约: review
   4-2-识别停用设备未来受影响预约: review
   4-3-受限读取具体预约协调详情: review
-  4-4-完成-nfr-03-授权正反配对与-csrf-验证: done
+  4-4-完成-nfr-03-授权正反配对与-csrf-验证: review
   4-5-正式验证-nfr-02-完整设备列表性能: review
   epic-4-retrospective: optional
