@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="8.485" timestamp="2026-12-03T01:55:01.047912+08:00">
+    <testcase classname="labbooking_final_c_runtime_20261203.test_c_acceptance" name="test_c_acceptance" time="7.775" />
+  </testsuite>
+</testsuites>
