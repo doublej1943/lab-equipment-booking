@@ -1,0 +1,164 @@
+{
+  "SM02-01": {
+    "passed": true,
+    "login_status": [
+      303,
+      303,
+      303
+    ]
+  },
+  "SM02-02": {
+    "passed": true,
+    "http": 200
+  },
+  "SM02-03": {
+    "passed": true,
+    "http": 200
+  },
+  "SM03-AM": {
+    "passed": true,
+    "http": 303,
+    "final_status": "Confirmed",
+    "slot": "AM"
+  },
+  "SM02-04": {
+    "passed": true,
+    "http": 303
+  },
+  "SM02-05": {
+    "passed": true,
+    "http": [
+      200,
+      200
+    ]
+  },
+  "SM02-08": {
+    "passed": true,
+    "http": 409,
+    "confirmed": 1,
+    "alert": "设备 C-SCOPE-A 在 2026-12-02 的 AM 时段已被预约。",
+    "business_code": "C-SCOPE-A",
+    "business_code_visible": true,
+    "normal_conflict": true,
+    "internal_device_id_visible": false,
+    "privacy_preserved": true
+  },
+  "SM03-repeat": {
+    "passed": true,
+    "http": 409,
+    "confirmed": 1,
+    "alert": "设备 C-SCOPE-A 在 2026-12-02 的 AM 时段已被预约。",
+    "business_code": "C-SCOPE-A",
+    "business_code_visible": true,
+    "normal_conflict": true,
+    "internal_device_id_visible": false,
+    "privacy_preserved": true
+  },
+  "SM02-09": {
+    "passed": true,
+    "http": 409,
+    "confirmed": 1,
+    "alert": "设备 C-SCOPE-A 在 2026-12-02 的 AM 时段已被预约。",
+    "business_code": "C-SCOPE-A",
+    "business_code_visible": true,
+    "normal_conflict": true,
+    "internal_device_id_visible": false,
+    "privacy_preserved": true
+  },
+  "SM03-occupied": {
+    "passed": true,
+    "http": 409,
+    "confirmed": 1,
+    "alert": "设备 C-SCOPE-A 在 2026-12-02 的 AM 时段已被预约。",
+    "business_code": "C-SCOPE-A",
+    "business_code_visible": true,
+    "normal_conflict": true,
+    "internal_device_id_visible": false,
+    "privacy_preserved": true
+  },
+  "SM03-PM": {
+    "passed": true,
+    "http": 303,
+    "final_status": "Confirmed",
+    "slot": "PM"
+  },
+  "SM03-cross-device": {
+    "passed": true,
+    "http": 303,
+    "final_status": "Confirmed",
+    "slot": "AM"
+  },
+  "E2E03-availability": {
+    "passed": true
+  },
+  "SM02-10": {
+    "passed": true,
+    "http": [
+      404,
+      404
+    ]
+  },
+  "SM02-11": {
+    "passed": true,
+    "http": [
+      403,
+      200
+    ]
+  },
+  "SM02-12": {
+    "passed": true,
+    "http": [
+      403,
+      403
+    ]
+  },
+  "SM02-06": {
+    "passed": true,
+    "http": [
+      303,
+      200
+    ],
+    "final_status": "Cancelled"
+  },
+  "SM03-rebook": {
+    "passed": true,
+    "http": 303,
+    "final_status": "Confirmed",
+    "slot": "AM"
+  },
+  "SM02-07": {
+    "passed": true,
+    "http": 303
+  },
+  "E2E04": {
+    "passed": true,
+    "http": [
+      303,
+      200,
+      409,
+      200,
+      200,
+      403,
+      302
+    ],
+    "affected_ids": [
+      4,
+      6
+    ],
+    "expected_ids": [
+      4,
+      6
+    ]
+  },
+  "E2E04-reenable": {
+    "passed": true,
+    "http": [
+      303,
+      303
+    ]
+  },
+  "E2E06-public-and-logout": {
+    "passed": true,
+    "anonymous_login": 200
+  }
+}
