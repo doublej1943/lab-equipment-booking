@@ -1,5 +1,7 @@
 # LabBooking Sprint 状态交接
 
+2026-12-05，B 在统一集成分支依据 [C 的最终验收意见](../../docs/c-story-signoff.md) 更新[正式状态文件](sprint-status.yaml)。Story 3.8、4.5 各有 5/5 项 AC 通过，均从 review 更新为 done。其余 19 个 Story 保持 review，四个 Epic 均为 in-progress。C 的锁定环境补测和未覆盖子条件的处置分别见[原始证据](../../docs/evidence/closeout-20261205/README.md)和[风险清单](../../docs/closeout-ac-risk.md)。下列日期保留历次状态判断。
+
 2026-12-04 更新：C 已提交合并基线的独立复测和 98 条 AC 的覆盖表。核对后，1.1 和 4.4 回到 review，3.8 和 4.5 各有 5/5 条 AC 标为已执行，待整体签核。当前 21 个 Story 均为 review；下文保留 12-03 当时的状态与依据。两次 Sprint 的排期证据、状态变化和 C-001 的闭环见[回传给 C 的执行记录](sprint-records-for-c.md)。
 
 首次建档于 2026-12-03（上海），基线为 [PR #6 合并提交 5233cb9](https://github.com/doublej1943/lab-equipment-booking/commit/5233cb98fef2f92f42ef223ca8e301151e55ea70)。已核对远程分支及可达提交历史，未发现以前的正式状态文件。老师《BMAD讲义+作业》第 33、38 页分别要求状态文件进 Git 并保留多次更新、M2 提交状态文件。本次是合并后的首次补录，无法作为当时已经提交 M2 的证明。
