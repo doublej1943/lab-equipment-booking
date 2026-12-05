@@ -1,0 +1,1 @@
+{"environment": {"commit": null, "machine": "Windows-11-10.0.22621-SP0", "threads": 24, "pool_size": 24, "overflow": 0, "process_count": 1, "devices": 100, "history": 1000, "postgres": "17.12", "max_connections": "100", "history_before": {"rows": 1000, "sha256": "13011fe4d0bd885f9cfed0311b2e37286c71662ae5b1a78828fd7a3f0afbdbd8"}}, "samples": [], "p95_ms": null}
