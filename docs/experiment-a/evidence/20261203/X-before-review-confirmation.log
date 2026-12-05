@@ -1,0 +1,3 @@
+F                                                                        [100%]
+FAILED tests/test_review_confirmation.py::test_success_notice_survives_head_until_catalog_get
+1 failed in 5.87s

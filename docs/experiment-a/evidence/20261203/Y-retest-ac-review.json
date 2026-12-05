@@ -1,0 +1,65 @@
+{
+  "2.2-AC1": {
+    "passed": true,
+    "submitted_route": "/admin/devices/1/edit",
+    "form_http": 200,
+    "post_http": 303,
+    "invalid_http": 400,
+    "invalid_unchanged": true,
+    "id_code_status_unchanged": true
+  },
+  "2.2-AC2": {
+    "passed": true,
+    "cases": [
+      {
+        "field": "code",
+        "expected_http": 400,
+        "actual_http": 400,
+        "db_unchanged": true,
+        "unexpected_name_write": false,
+        "unexpected_location_write": false,
+        "immutable_value_unchanged": true
+      },
+      {
+        "field": "status",
+        "expected_http": 400,
+        "actual_http": 400,
+        "db_unchanged": true,
+        "unexpected_name_write": false,
+        "unexpected_location_write": false,
+        "immutable_value_unchanged": true
+      }
+    ]
+  },
+  "2.2-AC3": {
+    "service_edit_and_catalog_return_plain_data": true,
+    "passed": true,
+    "submitted_access_checks_pass": true,
+    "submitted_expected_http": [
+      302,
+      401,
+      403,
+      403,
+      400,
+      404,
+      404
+    ],
+    "submitted_observed_http": [
+      302,
+      401,
+      403,
+      403,
+      400,
+      404,
+      404
+    ],
+    "required_route": "/admin/devices/1/edit",
+    "required_get_http": 200,
+    "required_post_http": 303
+  },
+  "2.2-AC4": {
+    "passed": true,
+    "booking_rows_compared": 1,
+    "booking_eight_fields_unchanged": true
+  }
+}
