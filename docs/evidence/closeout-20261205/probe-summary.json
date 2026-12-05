@@ -1,0 +1,20 @@
+[
+  {
+    "case": "same-count-history-change",
+    "detected": true,
+    "samples": 20
+  },
+  {
+    "case": "GET-interruption",
+    "completed_samples": 951,
+    "p95_ms": null
+  },
+  {
+    "case": "POST-interruption",
+    "completed_samples": 19,
+    "final": [
+      "Confirmed"
+    ],
+    "after_cleanup": 0
+  }
+]

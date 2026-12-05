@@ -1,0 +1,7 @@
+{
+  "post_http": 303,
+  "head_http": 200,
+  "get_http": 200,
+  "notice_visible_after_head": false,
+  "preformatted_code_cell": false
+}

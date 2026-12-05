@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-03T03:15:01.538827+08:00",
+  "browser": "Google Chrome",
+  "version": "158.0.8127.37",
+  "headless": true,
+  "method": "Playwright browser navigation, locator fill/select and click; real browser native form validation",
+  "passed": 12,
+  "steps": [
+    {
+      "step": "X login via browser",
+      "passed": true,
+      "http": 303,
+      "actor": "manager"
+    },
+    {
+      "step": "X click create and inspect row",
+      "passed": true,
+      "http": 303,
+      "code": "BROWSER-031458"
+    },
+    {
+      "step": "X duplicate click rejected",
+      "passed": true,
+      "http": 409
+    },
+    {
+      "step": "X native empty-name validation blocks submission",
+      "passed": true,
+      "value_missing": true,
+      "form_valid": false,
+      "post_count": 0
+    },
+    {
+      "step": "X whitespace-code click rejected by server",
+      "passed": true,
+      "http": 400
+    },
+    {
+      "step": "X rejected entries absent in directory",
+      "passed": true
+    },
+    {
+      "step": "Y login via browser",
+      "passed": true,
+      "http": 303,
+      "actor": "manager"
+    },
+    {
+      "step": "Y click edit save and verify preserved code/status",
+      "passed": true,
+      "http": 303,
+      "code_preserved": true,
+      "status_preserved": true
+    },
+    {
+      "step": "Y click logout",
+      "passed": true,
+      "http": 303
+    },
+    {
+      "step": "Y login via browser",
+      "passed": true,
+      "http": 303,
+      "actor": "reader"
+    },
+    {
+      "step": "Y reader catalog hides edit controls",
+      "passed": true
+    },
+    {
+      "step": "Y reader direct editing rejected",
+      "passed": true,
+      "http": 403
+    }
+  ],
+  "screenshots": [
+    "01-X-created.png",
+    "02-X-duplicate.png",
+    "03-X-empty-name-blocked.png",
+    "04-X-whitespace-rejected.png",
+    "05-Y-edit-form.png",
+    "06-Y-edited-directory.png",
+    "07-Y-reader-directory.png",
+    "08-Y-reader-denied.png"
+  ],
+  "credentials_redacted": true
+}
