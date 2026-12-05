@@ -68,6 +68,43 @@ def test_filters_pagination_and_history(system):
         "Confirmed","Cancelled","Confirmed","Confirmed"]
 
 
+def test_access_prepares_account_only_for_authenticated_catalog(system, monkeypatch):
+    from labbooking.auth import services as auth
+    from labbooking.devices import services as devices
+
+    reader, _ = system.client("reader")
+    admin, _ = system.client("manager")
+    anonymous, _ = system.client()
+    calls = []
+    load_account = auth.account_info
+    load_catalog = devices.catalog
+
+    def account(actor):
+        info = load_account(actor)
+        assert set(info) == {"username", "phone"}
+        calls.append(("account", actor.id))
+        return info
+
+    def catalog(actor):
+        calls.append(("catalog", actor.id))
+        return load_catalog(actor)
+
+    monkeypatch.setattr(auth, "account_info", account)
+    monkeypatch.setattr(devices, "catalog", catalog)
+    assert anonymous.get("/devices").status_code == 302
+    assert reader.get("/admin/devices/new").status_code == 403
+    assert admin.get("/admin/devices/new").status_code == 200
+    assert calls == []
+
+    for client, username in [(reader, "reader"), (admin, "manager")]:
+        response = client.get("/devices?username=other")
+        assert response.status_code == 200
+        assert [name for name, _ in calls] == ["account", "catalog"]
+        assert calls[0][1] == calls[1][1]
+        assert re.findall(r"(?<!\d)1[3-9]\d{9}(?!\d)", response.text) == [system.phones[username]]
+        calls.clear()
+
+
 def test_catalog_privacy_rendering_and_failures(system, databases, monkeypatch, caplog):
     lab = system
     client, _ = lab.client("reader")

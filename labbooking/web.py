@@ -3,10 +3,11 @@ from datetime import date
 from functools import wraps
 from flask import abort, redirect, request, url_for
 from flask_login import current_user
+from .auth import services as auth_services
 from .errors import Invalid
 
 
-def access(*roles):
+def access(*roles, include_account=False):
     def decorate(view):
         @wraps(view)
         def protected(*args, **kwargs):
@@ -16,6 +17,8 @@ def access(*roles):
                 abort(401)
             actor = current_user._get_current_object()
             actor.require(*roles)
+            if include_account:
+                kwargs["account"] = auth_services.account_info(actor)
             return view(actor, *args, **kwargs)
         return protected
     return decorate
