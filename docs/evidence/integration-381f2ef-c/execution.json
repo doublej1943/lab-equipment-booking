@@ -1,0 +1,44 @@
+{
+  "commit": "381f2ef0ac726074dd05329e1a1f710438430ba5",
+  "start": "2026-12-05T19:43:57.430950+08:00",
+  "driver": "c",
+  "product_migrations_lock_unchanged": true,
+  "commands": [
+    {
+      "name": "preflight",
+      "args": [
+        "-c",
+        "import json,sys,psycopg; from psycopg import pq; from tools.verify_runtime import check_conda_lock; check_conda_lock(); print(json.dumps({'python':sys.version.split()[0],'psycopg':psycopg.__version__,'implementation':pq.__impl__,'libpq':pq.version()})); assert pq.__impl__=='c'"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "full",
+      "args": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "-p",
+        "integration_capture",
+        "--tb=short",
+        "--junitxml=C:\\Users\\znz\\labbooking_final_c_runtime_20261203\\integration-evidence-381f2ef\\full.xml"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "independent",
+      "args": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_c_closeout_independent.py",
+        "tests/test_c_http_independent.py",
+        "--tb=short",
+        "--junitxml=C:\\Users\\znz\\labbooking_final_c_runtime_20261203\\integration-evidence-381f2ef\\independent.xml"
+      ],
+      "exit": 0
+    }
+  ],
+  "end": "2026-12-05T19:46:11.106438+08:00"
+}

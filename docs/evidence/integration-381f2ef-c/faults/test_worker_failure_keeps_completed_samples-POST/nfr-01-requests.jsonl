@@ -1,0 +1,22 @@
+{"event": "precheck", "round": 0, "device": 1, "date": "2027-01-14", "slot": "AM", "eligible_and_free": true}
+{"event": "comparison_gate", "round": 0, "sql_waiters": 19}
+{"event": "request", "round": 0, "actor": "load-06", "status": 303, "start_ns": 11090901237900, "end_ns": 11097905161300, "ms": 7003.9234, "occupied": false}
+{"event": "request", "round": 0, "actor": "load-03", "status": 409, "start_ns": 11090901601800, "end_ns": 11097906260300, "ms": 7004.6585, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-11", "status": 409, "start_ns": 11090902211400, "end_ns": 11097909850600, "ms": 7007.6392, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-08", "status": 409, "start_ns": 11090901904300, "end_ns": 11097910464600, "ms": 7008.5603, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-19", "status": 409, "start_ns": 11090900930100, "end_ns": 11097910812700, "ms": 7009.8826, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-04", "status": 409, "start_ns": 11090903432200, "end_ns": 11097912405000, "ms": 7008.9728, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-07", "status": 409, "start_ns": 11090901737200, "end_ns": 11097913133200, "ms": 7011.396, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-01", "status": 409, "start_ns": 11090901099200, "end_ns": 11097914822700, "ms": 7013.7235, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-09", "status": 409, "start_ns": 11090901295600, "end_ns": 11097914841700, "ms": 7013.5461, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-17", "status": 409, "start_ns": 11090901509800, "end_ns": 11097914991900, "ms": 7013.4821, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-16", "status": 409, "start_ns": 11090903031000, "end_ns": 11097915593100, "ms": 7012.5621, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-02", "status": 409, "start_ns": 11090901658200, "end_ns": 11097915641300, "ms": 7013.9831, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-12", "status": 409, "start_ns": 11090901354200, "end_ns": 11097916087900, "ms": 7014.7337, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-14", "status": 409, "start_ns": 11090901459500, "end_ns": 11097916188800, "ms": 7014.7293, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-10", "status": 409, "start_ns": 11090902021400, "end_ns": 11097916208100, "ms": 7014.1867, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-05", "status": 409, "start_ns": 11090901167000, "end_ns": 11097916995000, "ms": 7015.828, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-15", "status": 409, "start_ns": 11090902517100, "end_ns": 11097917172100, "ms": 7014.655, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-13", "status": 409, "start_ns": 11090901406000, "end_ns": 11097917237000, "ms": 7015.831, "occupied": true}
+{"event": "request", "round": 0, "actor": "load-18", "status": 409, "start_ns": 11090902293400, "end_ns": 11097917402100, "ms": 7015.1087, "occupied": true}
+{"event": "round_result", "round": 0, "final": ["Confirmed"], "after_cleanup": 0}
