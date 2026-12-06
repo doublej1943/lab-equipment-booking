@@ -1,0 +1,1 @@
+{"operation": "cancel", "mechanism": "wire", "original_http": 503, "independent_commit_observation": ["Cancelled"], "final_status": ["Cancelled"]}

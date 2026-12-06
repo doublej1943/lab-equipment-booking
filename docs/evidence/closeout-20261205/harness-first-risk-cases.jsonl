@@ -1,0 +1,12 @@
+{"case": "authentication-query-error", "http": 503, "db_unchanged": true, "private": true}
+{"case": "device-unknown-commit", "operation": "enable", "http": 503, "mechanism": "real COMMIT sent; independent visibility; confirmation unread", "observed": ["Available"], "other_fields_unchanged": true, "recovery_http": 200}
+{"case": "device-unknown-commit", "operation": "disable", "http": 503, "mechanism": "real COMMIT sent; independent visibility; confirmation unread", "observed": ["Disabled"], "other_fields_unchanged": true, "recovery_http": 200}
+{"case": "missing-resource", "method": "GET", "path": "/admin/devices/2147483647/edit", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "POST", "path": "/admin/devices/2147483647/edit", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "POST", "path": "/admin/devices/2147483647/enable", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "POST", "path": "/admin/devices/2147483647/disable", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "GET", "path": "/devices/2147483647/availability?date=2026-12-12", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "GET", "path": "/bookings/2147483647", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "POST", "path": "/bookings/2147483647/cancel", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "GET", "path": "/admin/devices/2147483647/affected-bookings", "http": 404, "db_unchanged": true, "private": true}
+{"case": "missing-resource", "method": "GET", "path": "/admin/bookings/2147483647/coordination", "http": 404, "db_unchanged": true, "private": true}

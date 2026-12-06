@@ -1,6 +1,7 @@
 from labbooking.auth import routes as auth_routes
 from labbooking.time_rules import ZONE
 from .support import future
+from .test_load import sample_journal
 
 
 def test_core_booking_cycle(system):
@@ -95,48 +96,88 @@ def test_admin_maintenance_and_privacy(system):
 
 def test_authorization_and_csrf_matrix(system):
     lab = system
+    record = sample_journal("nfr-03-matrix")
     anon, anonymous_token = lab.client()
     user, user_token = lab.client("reader")
+    other, other_token = lab.client("other")
     admin, admin_token = lab.client("manager")
     device = lab.device()
     admin_path = f"/admin/devices/{device}"
-    own = user.post("/bookings", data=dict(device_id=device, booking_date=future(),slot="AM",
-                                            csrf_token=user_token)).location
+    clients = {"anonymous": anon, "owner": user, "other": other, "admin": admin}
+    tokens = {"anonymous": anonymous_token, "owner": user_token, "other": other_token, "admin": admin_token}
+    names = {"owner": "reader", "other": "other", "admin": "manager"}
+
+    def snapshot():
+        return tuple(lab.rows(f"SELECT * FROM {table} ORDER BY id") for table in ("users", "devices", "bookings"))
+
+    def verify(method, path, actor, status, *, csrf="n/a", form=None, phone=None, changes=False):
+        before = snapshot()
+        if method == "POST":
+            data = dict(form or {})
+            if csrf in {"valid", "invalid"}:
+                data["csrf_token"] = tokens[actor] if csrf == "valid" else "invalid"
+            response = clients[actor].post(path, data=data)
+        else:
+            response = clients[actor].get(path)
+        unchanged = before == snapshot()
+        private = all((value in response.text) == (account == phone) for account, value in lab.phones.items())
+        private &= all(value not in response.text for value in lab.passwords.values())
+        if status in {400, 401, 403, 404}:
+            private &= all(name not in response.text for name in names.values())
+        record("case", method=method, path=path, actor=actor, csrf=csrf, expected_http=status,
+               actual_http=response.status_code, expected_db_change=changes, db_unchanged=unchanged,
+               phone_projection=phone or "none", private=bool(private))
+        assert (response.status_code, unchanged, bool(private)) == (status, not changes, True)
+        return response
+
+    verify("GET", "/login", "anonymous", 200)
+    booking = dict(device_id=device, booking_date=future(), slot="AM")
+    own = verify("POST", "/bookings", "owner", 303, csrf="valid", form=booking, changes=True).location
+    coordination = "/admin" + own + "/coordination"
     admin_gets = ["/admin/devices/new",admin_path+"/edit","/admin/bookings",
-                  admin_path+"/affected-bookings","/admin"+own+"/coordination"]
+                  admin_path+"/affected-bookings",coordination]
     user_gets = ["/bookings",own]
     shared = ["/devices", f"/devices/{device}/availability?date={future()}"]
-    def denied(response, expected):
-        assert response.status_code == expected
-        for value in (*lab.phones.values(), *lab.passwords.values()):
-            assert value not in response.text
     for path in admin_gets + user_gets + shared:
-        denied(anon.get(path), 302)
+        verify("GET", path, "anonymous", 302)
         if path in admin_gets:
-            denied(user.get(path), 403)
-            assert admin.get(path).status_code == 200
+            verify("GET", path, "owner", 403)
+            verify("GET", path, "admin", 200, phone="reader" if path == coordination else None)
         elif path in user_gets:
-            denied(admin.get(path), 403)
-            assert user.get(path).status_code == 200
+            verify("GET", path, "admin", 403)
+            verify("GET", path, "owner", 200)
         else:
-            assert user.get(path).status_code == admin.get(path).status_code == 200
+            for actor in ("owner", "admin"):
+                verify("GET", path, actor, 200, phone=names[actor] if path == "/devices" else None)
+    verify("GET", own, "other", 404)
+    other_list = verify("GET", "/bookings", "other", 200)
+    assert f'href="{own}"' not in other_list.text
+    verify("POST", own+"/cancel", "other", 404, csrf="valid")
     admin_posts = ["/admin/devices",admin_path+"/edit",admin_path+"/enable",admin_path+"/disable"]
     user_posts = ["/bookings",own+"/cancel"]
-    def snapshot():
-        return [lab.rows(f"SELECT * FROM {table} ORDER BY id") for table in ("devices","bookings")]
-    initial = snapshot()
     for path in user_posts + admin_posts + ["/login","/logout"]:
-        for data in ({},{"csrf_token":"invalid"}):
-            denied(user.post(path, data=data), 400)
+        for csrf in ("missing", "invalid"):
+            verify("POST", path, "owner", 400, csrf=csrf)
         if path != "/login":
-            denied(anon.post(path, data={"csrf_token":anonymous_token}), 401)
+            verify("POST", path, "anonymous", 401, csrf="valid")
         if path in admin_posts:
-            denied(user.post(path, data={"csrf_token":user_token,"role":"admin"}), 403)
+            verify("POST", path, "owner", 403, csrf="valid", form={"role": "admin"})
         if path in user_posts:
-            denied(admin.post(path, data={"csrf_token":admin_token}), 403)
-    assert snapshot() == initial
-    assert user.post("/logout", data={"csrf_token":user_token}).status_code == 303
-    assert user.get("/devices").status_code == 302
+            verify("POST", path, "admin", 403, csrf="valid")
+    verify("POST", own+"/cancel", "owner", 303, csrf="valid", changes=True)
+    verify("POST", "/admin/devices", "admin", 303, csrf="valid", changes=True,
+           form=dict(code="MATRIX-DEVICE", name="matrix", location="lab", status="Available"))
+    verify("POST", admin_path+"/edit", "admin", 303, csrf="valid", changes=True,
+           form=dict(name="new name", location="new location"))
+    verify("POST", admin_path+"/disable", "admin", 303, csrf="valid", changes=True)
+    verify("POST", admin_path+"/enable", "admin", 303, csrf="valid", changes=True)
+    verify("POST", "/logout", "owner", 303, csrf="valid")
+    verify("GET", "/devices", "owner", 302)
+    verify("POST", "/login", "anonymous", 401, csrf="valid", form=dict(username="reader", password="wrong"))
+    anon, anonymous_token = lab.client()
+    clients["anonymous"], tokens["anonymous"] = anon, anonymous_token
+    verify("POST", "/login", "anonymous", 303, csrf="valid",
+           form=dict(username="reader", password=lab.passwords["reader"]))
 
 
 def test_session_and_account_boundaries(system, monkeypatch):

@@ -1,0 +1,494 @@
+.FFFFFFF...                                                              [100%]
+================================== FAILURES ===================================
+_________ test_non_slot_database_errors_are_not_conflicts[23503-500] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.ForeignKeyViolation: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+_________ test_non_slot_database_errors_are_not_conflicts[23514-500] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.CheckViolation: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+_________ test_non_slot_database_errors_are_not_conflicts[23505-500] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UniqueViolation: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+_________ test_non_slot_database_errors_are_not_conflicts[40P01-503] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DeadlockDetected: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+_________ test_non_slot_database_errors_are_not_conflicts[57014-503] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.QueryCanceled: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+_________ test_non_slot_database_errors_are_not_conflicts[55P03-503] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.LockNotAvailable: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+_________ test_non_slot_database_errors_are_not_conflicts[53300-503] __________
+tests\test_c_closeout.py:45: in test_non_slot_database_errors_are_not_conflicts
+    response=client.post('/bookings',data=dict(csrf_token=token,device_id=device,booking_date=future(),slot='AM'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\web.py:19: in protected
+    return view(actor, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labbooking\bookings\routes.py:24: in create
+    booking_id = services.create(actor, positive(field(request.form, "device_id")),
+labbooking\bookings\services.py:55: in create
+    return db.session.scalar(insert(Booking).values(user_id=actor.id, device_id=device_id,
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\scoping.py:1827: in scalar
+    return self._proxied.scalar(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1322: in orm_execute_statement
+    result = conn.execute(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _exec_single_context
+    str_statement, effective_parameters = fn(
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\sqlalchemy\engine\events.py:183: in wrap_before_cursor_execute
+    orig_fn(
+tests\test_c_closeout.py:42: in inject
+    cursor.execute("DO $$ BEGIN RAISE EXCEPTION 'C-private-detail' USING ERRCODE = '"+sqlstate+"'; END $$")
+..\labbooking_final_c_runtime_20261203\envs\labbooking-final-c\Lib\site-packages\psycopg\cursor.py:97: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.TooManyConnections: C-private-detail
+E   CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+=========================== short test summary info ===========================
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[23503-500]
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[23514-500]
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[23505-500]
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[40P01-503]
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[57014-503]
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[55P03-503]
+FAILED tests/test_c_closeout.py::test_non_slot_database_errors_are_not_conflicts[53300-503]
+7 failed, 4 passed in 13.81s

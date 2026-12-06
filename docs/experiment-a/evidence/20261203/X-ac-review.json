@@ -1,0 +1,46 @@
+{
+  "2.1-AC1": {
+    "passed": true,
+    "form_http": 200,
+    "post_http": 303,
+    "catalog_http": 200,
+    "invalid_http": 400,
+    "matching_rows": 1,
+    "invalid_did_not_write": true
+  },
+  "2.1-AC2": {
+    "passed": true,
+    "actual": [
+      400,
+      400,
+      400,
+      400
+    ],
+    "unchanged": true
+  },
+  "2.1-AC3": {
+    "passed": true,
+    "duplicate_http": 409,
+    "duplicate_unchanged": true,
+    "case_variant_http": 303,
+    "concurrency": "verified separately by submitted real lock-wait test"
+  },
+  "2.1-AC4": {
+    "passed": true,
+    "expected": [
+      302,
+      401,
+      403,
+      403,
+      400
+    ],
+    "actual": [
+      302,
+      401,
+      403,
+      403,
+      400
+    ],
+    "unchanged": true
+  }
+}

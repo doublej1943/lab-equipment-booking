@@ -1,0 +1,10 @@
+{
+  "commit": "8acb1d8a9d585e557176f48a132962e02da4d21a",
+  "started": "2026-12-05T17:24:39.274254+08:00",
+  "driver_requested": "c",
+  "python": "C:\\Users\\znz\\labbooking_final_c_runtime_20261203\\envs\\labbooking-final-c\\python.exe",
+  "scope": "three fault probes only; existing full-load evidence reused",
+  "preflight_exit": 0,
+  "probes_exit": 0,
+  "finished": "2026-12-05T17:25:46.782291+08:00"
+}

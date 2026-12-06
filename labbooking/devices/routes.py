@@ -1,7 +1,6 @@
 from datetime import datetime
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from labbooking.time_rules import ZONE
-from labbooking.auth.services import account_info
 from labbooking.web import access, field
 from . import services
 
@@ -9,9 +8,9 @@ devices = Blueprint("devices", __name__)
 
 
 @devices.get("/devices")
-@access("user", "admin")
-def catalog(actor):
-    return render_template("devices.html", rows=services.catalog(actor), account=account_info(actor),
+@access("user", "admin", include_account=True)
+def catalog(actor, account):
+    return render_template("devices.html", rows=services.catalog(actor), account=account,
                            role=actor.role, today=datetime.now(ZONE).date())
 
 
