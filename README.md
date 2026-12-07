@@ -154,7 +154,7 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 | Retrospective | [`retrospective.md`](./retrospective.md) | 已追加 2026-12-06 组长风险处置与最终状态；组长亲自运行系统后的最终验收仍待确认。 |
 | Word README | [`README.docx`](./README.docx) | BMAD 交互过程、团队分工、人工决策案例、项目文件结构及 PPT 作业核查。 |
 | README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行与测试；Word 说明 BMAD 交互过程、人工决策与最终文件结构。演示录屏暂缓制作，不作为本轮整改项。 |
-| 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | A、C、组长三份原始 Word 交互记录，另有阶段会话 Markdown；文件内容未在本轮改写。 |
+| 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | 组长、A、B、C 四份原始 Word 交互记录，另有阶段会话 Markdown；文件内容未在本轮改写。 |
 
 实验 B 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
 
