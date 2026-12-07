@@ -1,9 +1,9 @@
 ---
-title: LabBooking Epics / Stories 初稿
-status: draft
+title: LabBooking Epics / Stories
+status: final-delivery
 owner: B
 created: 2026-11-22
-updated: 2026-11-25
+updated: 2026-12-07
 baselineCommit: b97ec56d6d4d832abcdbcdbd4c987082ed750725
 stepsCompleted: [1, 2, 3, 4]
 reviewStatus: pending
@@ -14,14 +14,16 @@ inputDocuments:
   - architecture/architecture-LabBooking-2026-11-16/architecture.md
   - architecture/architecture-LabBooking-2026-11-16/ARCHITECTURE-SPINE.md
   - project-context.md
-  - decision-log.md
+  - ../../decision-log.md
 ---
 
-# LabBooking — Epics / Stories 初稿
+# LabBooking — Epics / Stories
+
+> **最终交付状态（2026-12-07）：** 本文是课程交付使用的 Epic/Story/AC 基线（4 Epic、21 Story、98 AC）。文内“初稿”“待开发/待验证”叙述保留其历史阶段语境；实际 Sprint 状态以受版本控制的 [`sprint-status.yaml`](../implementation-artifacts/sprint-status.yaml) 为准：3.8、4.5 为 `done`，其余 19 个 Story 为 `review`，4 个 Epic 为 `in-progress`。这不等于 98 条 AC 全覆盖或最终人工验收完成。
 
 ## 基线与使用方式
 
-以 [PRD](prds/prd-LabBooking-2026-11-12/prd.md)、[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)、[Spine](architecture/architecture-LabBooking-2026-11-16/ARCHITECTURE-SPINE.md)、[Project Context](project-context.md) 和 [Decision Log](decision-log.md) 为输入；仓库基线为 main 的 `b97ec56d6d4d832abcdbcdbd4c987082ed750725`（[PR #3](https://github.com/doublej1943/lab-equipment-booking/pull/3)）。日期采用 Asia/Shanghai。
+以 [PRD](prds/prd-LabBooking-2026-11-12/prd.md)、[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)、[Spine](architecture/architecture-LabBooking-2026-11-16/ARCHITECTURE-SPINE.md)、[Project Context](project-context.md) 和 [Decision Log](../../decision-log.md) 为输入；仓库基线为 main 的 `b97ec56d6d4d832abcdbcdbd4c987082ed750725`（[PR #3](https://github.com/doublej1943/lab-equipment-booking/pull/3)）。日期采用 Asia/Shanghai。
 
 本稿由 B 编制，供需求负责人检查需求与业务验收、A 检查架构一致性、C 检查测试及证据可执行性。用户已要求一次完成初稿，工作流的中间讨论留在审核清单，不将其记为三方已批准。源文件历史 draft、未实测及课程假设标记保留；不修改已批准方案或源文档。
 
@@ -110,7 +112,7 @@ inputDocuments:
 
 ## Story 共用约定
 
-所有 Story 初始状态均为 **draft / 未开发 / 未执行验收**。B 主责实现、C 验证；3.8、4.4、4.5 由 C 主责测试计划、执行与证据，B 提供实现和环境支持。A 审核设计一致性，需求负责人审核业务覆盖；二者不被记为代码实现人。
+> **历史初稿状态快照：** 下述“所有 Story 初始状态”描述的是拆分完成时的基线，不是本次交付的当前状态。B 主责实现、C 验证；3.8、4.4、4.5 的测试规划由 C 主责，B 提供实现和环境支持。A 审核设计一致性，需求负责人审核业务覆盖；二者不被记为代码实现人。
 
 - AC 编号如 `1.3-AC1` 可直接用于测试和审核定位。以下每条以 Given/When/Then 表达；“允许”仍以身份、资源及其他业务资格均满足为前提。
 - 受保护写请求的业务/授权测试默认带有效 CSRF；缺失或无效 CSRF 单独验证400。认证入口不替代 Service 授权。共用拒绝标准：数据不变、响应/模板/日志不泄露受保护信息。
@@ -582,6 +584,6 @@ inputDocuments:
 - [requirements-traceability.md](requirements-traceability.md)：18条需求逐项到Story/AC/架构/验证责任。
 - [development-readiness.md](development-readiness.md)：DP-01～DP-11开发准备、配置记录、门槛与待审核实施选择。
 - [epics-review-pack.md](epics-review-pack.md)：三方审核清单、反馈格式、文档检查与未完成事项。
-- [decision-log.md](decision-log.md#epics-review-2026-11-25)：D-039～D-045阶段决策、真实评审来源及修订证据；原D-001～D-038和历史附录保留。
+- [decision-log.md](../../decision-log.md#epics-review-2026-11-25)：D-039～D-045阶段决策、真实评审来源及修订证据；原D-001～D-038和历史附录保留。
 
 本稿未创建业务代码、迁移、真实账号、依赖锁定文件或测试结果，所有功能/运行/NFR状态均待实际实施。21个Story现有98条AC；本轮修订已写入文档，三方复核待完成，不等于21项开发任务已完成。

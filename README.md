@@ -142,25 +142,26 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 
 | 交付物 | 仓库相对路径 | 当前说明 |
 |---|---|---|
-| Product Brief | [`_bmad-output/planning-artifacts/briefs/brief-LabBooking-2026-11-11/product-brief.md`](./_bmad-output/planning-artifacts/briefs/brief-LabBooking-2026-11-11/product-brief.md) | 文档存在，状态为 draft。 |
-| PRD | [`_bmad-output/planning-artifacts/prds/prd-LabBooking-2026-11-12/prd.md`](./_bmad-output/planning-artifacts/prds/prd-LabBooking-2026-11-12/prd.md) | 15 FR、3 NFR；Validate 结果为有条件通过/Fair，团队正式确认材料仍需核实。 |
+| Product Brief | [`product-brief.md`](./_bmad-output/planning-artifacts/briefs/brief-LabBooking-2026-11-11/product-brief.md) | 最终交付基线；真实用户假设仍保留为待验证。 |
+| PRD | [`prd.md`](./_bmad-output/planning-artifacts/prds/prd-LabBooking-2026-11-12/prd.md) | 15 FR、3 NFR；最终需求交付基线，不等同于教师批准。 |
 | Architecture 与 ADR | [`architecture.md`](./_bmad-output/planning-artifacts/architecture/architecture-LabBooking-2026-11-16/architecture.md) | 含 ADR-001 至 ADR-008。 |
 | Architecture Spine | [`ARCHITECTURE-SPINE.md`](./_bmad-output/planning-artifacts/architecture/architecture-LabBooking-2026-11-16/ARCHITECTURE-SPINE.md) | 架构约束索引。 |
 | Epics 和 Stories | [`epics.md`](./_bmad-output/planning-artifacts/epics.md) | 4 Epic、21 Story、98 AC；Story 内容集中在 Epics 文档。 |
-| Project Context | [`project-context.md`](./_bmad-output/planning-artifacts/project-context.md) | 规则和实现约束；文件仍标为部分草稿。 |
+| Project Context | [`project-context.md`](./_bmad-output/planning-artifacts/project-context.md) | 最终实现规则基线；历史开放风险保留。 |
 | Sprint 状态 | [`sprint-status.yaml`](./_bmad-output/implementation-artifacts/sprint-status.yaml) | 2 done、19 review；4 Epic in-progress。 |
 | 源码和测试 | [`labbooking/`](./labbooking/)、[`tests/`](./tests/)、[`migrations/`](./migrations/) | 见上述版本绑定的报告和原始证据。 |
 | Decision Log | [`decision-log.md`](./decision-log.md) | D-001 至 D-045；D-017、D-019 为 2 条有证据的 AI 建议否决；D-040～D-045 为 6 条有证据的 AI 输出实质修改；合计 8 条批判性介入案例。 |
 | Retrospective | [`retrospective.md`](./retrospective.md) | 已追加 2026-12-06 组长风险处置与最终状态；组长亲自运行系统后的最终验收仍待确认。 |
 | Word README | [`README.docx`](./README.docx) | BMAD 交互过程、团队分工、人工决策案例、项目文件结构及 PPT 作业核查。 |
-| README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行与测试；Word 说明 BMAD 交互过程、人工决策与最终文件结构。按教师最新说明，本组无需提交演示录屏。 |
+| README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行与测试；Word 说明 BMAD 交互过程、人工决策与最终文件结构。演示录屏暂缓制作，不作为本轮整改项。 |
+| 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | A、C、组长三份原始 Word 交互记录，另有阶段会话 Markdown；文件内容未在本轮改写。 |
 
-实验 B 按教师最新说明对本组免做；无需提供执行报告或影响分析，不作为本组缺交项。PPT 原始通用说明仍列有实验 B，项目状态按教师最新要求执行。
+实验 B 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
 
-## 教师最新补充说明（本组适用）
+## 本轮课程交付范围说明
 
-- **实验 B：** 根据团队收到的教师最新明确说明，本组免做实验 B；无需提交变更注入记录、影响分析或实验 B 报告，因此不作为本组缺交项。PPT 原始通用说明第 35 页仍列有实验 B 流程，本项目按教师最新要求执行。`retrospective.md` 保留“按批准范围不开展”的历史记录。
-- **演示录屏：** 根据教师最新说明，当前无需提交演示录屏。PPT 原始交付物表第 33 页曾列“README.md + 演示录屏”；本项目按教师最新要求执行。
+- **实验 B：** 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
+- **演示录屏：** 暂缓制作，不纳入本轮整改或验收结论；是否需要在最终课程提交时提供，仍以教师或课程平台的正式要求为准。
 - 本说明记录团队提供的最新教师口径；当前 ZIP 不含教师书面通知附件，不声称存在未提供的书面证明。
 
 ## 实验 A 与真实环境边界
@@ -198,8 +199,8 @@ Decision Log 共 D-001 至 D-045（45 条），超过 PPT 的 15 条记录要求
 - 组长已于 2026-12-06 明确接受课程 MVP 范围内的剩余风险，包括 15 条已知限制 AC；风险接受不表示缺口消除或生产环境适用。
 - 数据库运行角色对 `users` 整表的 SELECT 权限仍在；不得将应用层字段投影描述为数据库列级权限。
 - 39 条部分覆盖 AC 未全部通过；证据分类与处置见风险清单。
-- Product Brief、PRD 和 Project Context 保留 draft/草稿状态；正式团队批准及教师验收凭据需按课程要求归档。
+- Product Brief、PRD、Architecture、Epic/Story、Project Context 与追溯表已定为 `final-delivery` 课程交付基线；这一文档状态不等同于真实用户验证、教师批准或所有 AC 全覆盖。
 - 最终候选 `bc52e03`、C 独立复测提交 `79ea72d` 和合并后的 main `f8810d7` 是不同版本。PR #7 已合并的状态来自组长提供的 GitHub 页面；不把 `79ea72d` 的测试结果自动归到最终候选或合并后的 main。
-- 按教师最新说明，本组实验 B 免做，当前无需提交演示录屏；真实数据导入、外部生产部署及生产上线审批不属于已验证交付。
+- 实验 B 不在本轮范围；演示录屏暂缓制作，二者均不替代教师后续的正式提交要求。真实数据导入、外部生产部署及生产上线审批不属于已验证交付。
 
-**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对最终候选的架构技术意见为通过，组长已于 2026-12-06 接受课程 MVP 剩余风险，PR #7 已按组长提供记录合并至 main（`f8810d7`）。实验 B 免做、当前无需演示录屏，均按教师最新说明执行。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。
+**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对最终候选的架构技术意见为通过，组长已于 2026-12-06 接受课程 MVP 剩余风险，PR #7 已按组长提供记录合并至 main（`f8810d7`）。实验 B 不在本轮范围，演示录屏暂缓制作；两项安排均不替代教师后续的正式提交要求。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。

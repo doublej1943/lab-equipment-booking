@@ -1,14 +1,16 @@
 ---
 title: LabBooking 开发准备清单
-status: draft
+status: archived
 owner: B
 created: 2026-11-22
-updated: 2026-11-25
+updated: 2026-12-07
 baselineCommit: b97ec56d6d4d832abcdbcdbd4c987082ed750725
 reviewStatus: pending
 ---
 
 # LabBooking 开发准备清单
+
+> **归档状态（2026-12-07）：** 本文保留为开发前门槛与责任分配的历史规划材料，不再作为当前运行通过或最终验收结论。已发生的实现、测试与风险处置应查阅 [测试报告](../../docs/test-report.md)、[Sprint 状态](../implementation-artifacts/sprint-status.yaml) 和 [最终审计报告](../../docs/final-course-audit.md)。
 
 本清单配合 [epics.md](epics.md) 使用。依据[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题五、[Context](project-context.md) R-65～70及PR #3评审交接编制。DP-01、DP-02 的精确版本、密码参数和复现步骤见[B 的开发环境交付](../../docs/development-runtime.md)。下表区分 B 的准备工作与 C 的独立验证。
 
