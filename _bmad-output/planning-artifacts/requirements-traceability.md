@@ -1,18 +1,20 @@
 ---
 title: LabBooking 需求到 Story / AC 追溯
-status: draft
+status: final-delivery
 owner: B
 created: 2026-11-22
-updated: 2026-11-25
+updated: 2026-12-07
 baselineCommit: b97ec56d6d4d832abcdbcdbd4c987082ed750725
 reviewStatus: pending
 ---
 
 # LabBooking 需求到 Story / AC 追溯
 
+> **最终交付状态（2026-12-07）：** 本表是最终交付的需求追溯索引。它连接 PRD、ADR、Story/AC、实现与证据，但“已执行”“静态证据”“针对性补测”和“已知限制”必须按各行证据分别理解；不得把 39 条部分覆盖 AC 表述为全覆盖或把静态核对表述为实际测试。详见 [风险处置](../../docs/closeout-ac-risk.md) 与 [最终审计报告](../../docs/final-course-audit.md)。
+
 源需求：[PRD](prds/prd-LabBooking-2026-11-12/prd.md)第4/5节，共15 FR＋3 NFR；设计来源：[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)、[Spine](architecture/architecture-LabBooking-2026-11-16/ARCHITECTURE-SPINE.md)、[Context](project-context.md)。Story/AC定义见[epics.md](epics.md)。保留全部原始编号，不新增FR-ADM-03或将架构附加要求计入分母。
 
-覆盖指已有开发范围和可判定AC；**18/18设计映射不等于需求、实现、测试或系统验收通过**。下表每行的执行证据状态均为“待建立/待验证”。B落实，C验证，需求负责人审业务覆盖，A审设计一致性。
+覆盖指已有开发范围和可判定 AC；**18/18 设计映射不等于需求、实现、测试或系统验收通过**。下表“待建立/待验证”是拆分阶段的责任快照；当前实际证据、部分覆盖与已知限制以 `docs/test-traceability.md`、`docs/closeout-ac-risk.md` 和本次审计报告为准。B落实，C验证，需求负责人审业务覆盖，A审设计一致性。
 
 ## FR 逐项矩阵
 
@@ -142,4 +144,4 @@ reviewStatus: pending
 | E2E-05 未知结果后查询核实 | Given创建/取消已提交但确认丢失；When 页面503并通过现有本人列表/详情GET核实 | Then 明确尚未确认且不自动重发POST，查询分别反映Confirmed/Cancelled，独立PG核查一致；3.7-AC2/3/5；模拟与真实故障证据分开，未执行真实场景不能关闭AC |
 | E2E-06 越权禁止与合法配对 | Given匿名、两名user及admin；When 按18个Route的实际访问契约标明适用身份，验证公开入口（如匿名GET /login），并为受保护入口逐项执行适用的禁止请求及其合法配对 | Then 授权拒绝、数据不变、无泄露、合法配对成功；1.3-AC3/4、3.4-AC3、3.5-AC3、4.4-AC1～5；有效CSRF下测授权，缺失/无效令牌另测 |
 
-执行计划须把上述组合场景拆成可逐项判定的细化用例，不能以一个“E2E通过”掩盖登录/取消/冲突/越权或任一受保护入口漏测。UJ-4和故障回归单列结果，不擅自改写SM-02/03的预冻结集合；追溯与本轮修订依据记入[Decision Log](decision-log.md#epics-review-2026-11-25)。
+执行计划须把上述组合场景拆成可逐项判定的细化用例，不能以一个“E2E通过”掩盖登录/取消/冲突/越权或任一受保护入口漏测。UJ-4和故障回归单列结果，不擅自改写SM-02/03的预冻结集合；追溯与本轮修订依据记入[Decision Log](../../decision-log.md#epics-review-2026-11-25)。

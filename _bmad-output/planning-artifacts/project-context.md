@@ -1,11 +1,13 @@
 ---
-status: draft
-updated: 2026-11-17
+status: final-delivery
+updated: 2026-12-07
 ---
 
-# LabBooking 项目上下文（部分草稿）
+# LabBooking 项目上下文
 
-已同步专题一～五批准的规则及版本系列；精确补丁版本、兼容性和环境复现证据待B落实、C验证，不视为课程Context最终验收或测试通过。
+> **最终交付状态（2026-12-07）：** 本文是课程 MVP 的实现规则基线，现归档为 `final-delivery`。历史段落中的“待实现/待验证”保持原始阶段含义；实际实施和测试结论以 [测试报告](../../docs/test-report.md)、[架构复核记录](../../docs/evidence/pr7-architecture-review.md) 和 [最终审计报告](../../docs/final-course-audit.md) 为准。本文不将应用字段投影写成数据库列级权限，也不替代组长的风险接受。
+
+已同步专题一～五的规则及版本系列；精确补丁版本、兼容性和环境复现证据按实际测试材料核对。本文作为最终交付规则基线，不视为测试通过、最终系统验收或教师批准。
 
 ## 技术基线
 
@@ -49,7 +51,7 @@ R-46、R-56、R-62 是当前有效依据，不是过期规则。username ASCII �
 
 ## 引用
 
-架构：[architecture.md](architecture/architecture-LabBooking-2026-11-16/architecture.md) ADR-003/004；日志：[decision-log.md](decision-log.md) D-012、D-014/015、D-018/019。版本基线和其余项目规则后续补齐。
+架构：[architecture.md](architecture/architecture-LabBooking-2026-11-16/architecture.md) ADR-003/004；日志：[decision-log.md](../../decision-log.md) D-012、D-014/015、D-018/019。版本基线和其余项目规则后续补齐。
 
 ADR索引补充：整体轻量分层单体的选择与备选取舍见同一Architecture的ADR-008，引用D-011/012；继承ADR-003～007具体机制。本次只补索引，不追加R规则、不重做技术选择；团队评审、实现及测试仍待完成。
 
@@ -180,7 +182,7 @@ A最终批准；R-01～R-45原文保留，先前外键待定说明由本条关�
 - R-59：HTTP统一映射200读取、303修改成功、302未认证GET、400参数/CSRF、401无效凭据或通过CSRF后未认证修改、403角色拒绝、404不存在/他人个人预约、409业务状态或精确唯一冲突、503暂时技术失败/提交未知、500其他内部错误。未知有独立安全表达，不自动重试，不断言成功或回滚；Service无Response/HTTP决策，处理器不接管事务。原D-015冲突识别、D-018事务和ADR-004/005保持。
 - R-60：Route/权限/错误以Architecture D-028补充为当前契约，旧“未定”按本节理解；列表无phone，协调详情受限，模板普通数据。C以有效CSRF分别验证未认证/角色/所有权，另验证全部POST CSRF，不能把前置拒绝当业务授权通过。分页数量/上限、日期端点仍待确认，不使用20/100等推荐数值作批准；算法参数/版本、配置和本人信息布局交B落实记录，均无测试通过结论。
 
-来源：[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题三D-028补充；[Decision Log](decision-log.md) D-028。无新增ADR或字段，既有数据库与并发协议不变。
+来源：[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题三D-028补充；[Decision Log](../../decision-log.md) D-028。无新增ADR或字段，既有数据库与并发协议不变。
 
 ## 专题三最终收口补充
 
@@ -198,7 +200,7 @@ A最终批准；R-01～R-45原文保留，先前外键待定说明由本条关�
 - R-63：新增Device.code有首尾空白即明确拒绝，不自动trim，拒绝空串/纯空白；原大小写敏感精确唯一、保留大小写、不可改不变，不额外引入字符白名单。已有设备普通编辑仅name/location，status只走专门启停入口；新增显式提供合法status。篡改code整体拒绝且无部分资料修改，编辑夹带status不得绕过入口或白名单，整体拒绝；具体输入校验由B落实。
 - R-64：启停目标状态已满足时返回正常无变更结果，明确当前已启用/停用，不计本次状态转换；走既有303 PRG，不改历史、不自动重试。实际转换提交成功才报告，区分不存在、已在目标状态及补查再次变化，后者不能误报本次成功或自动循环；继承ADR-004及Service事务/异常边界，C验证重复/竞争/失败和无部分写入，均待执行。
 
-来源：[Decision Log](decision-log.md) D-029；[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题四流程表。其余流程直接继承既有ADR/规则，不复制或新建协议。专题四架构设计完成，团队评审、实现与验证待完成，无新增ADR。
+来源：[Decision Log](../../decision-log.md) D-029；[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题四流程表。其余流程直接继承既有ADR/规则，不复制或新建协议。专题四架构设计完成，团队评审、实现与验证待完成，无新增ADR。
 
 ## 专题五：工程与运行约束（D-030）
 
@@ -210,7 +212,7 @@ A最终批准；R-01～R-45原文保留，先前外键待定说明由本条关�
 - R-68：私有环境提供密钥和DB凭据，无真实秘密入Git；日志不记录密码/hash/Cookie/CSRF Token/完整phone/连接凭据。应用运行账号与迁移权限最小分离，不以超级用户运行应用；B落实权限，C检查，未宣称已部署。迁移单链及人工审查继承ADR-001，B维护、A审查设计、C验证空库/升级保留数据，不以create_all替代迁移。
 - R-69：NFR严格按PRD：01为20独立有效认证请求50轮、每轮1成功19预约冲突最终1Confirmed，真实同步竞争/隔离数据/完成后清理，错误超时未知不计冲突；02为100设备1000历史20并发读取至少1000正式请求P95≤1000ms且全部正确，固定环境/参数/计时/完整样本，登录初始化预热排除；03授权合法/禁止配对，另测CSRF。C记录原POST/最终状态及完整证据，参数和测量方法先固定，不改阈值，不新增写入性能目标，均待执行。
 
-来源：[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题五及[Decision Log](decision-log.md) D-030。专题五架构设计完成，团队评审、环境/代码和NFR实际验证待完成，非整份Architecture验收通过。
+来源：[Architecture](architecture/architecture-LabBooking-2026-11-16/architecture.md)专题五及[Decision Log](../../decision-log.md) D-030。专题五架构设计完成，团队评审、环境/代码和NFR实际验证待完成，非整份Architecture验收通过。
 
 ## 分页输入补充（A最终确认）
 

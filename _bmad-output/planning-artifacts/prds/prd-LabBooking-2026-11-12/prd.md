@@ -1,17 +1,17 @@
 ---
 title: "LabBooking PRD"
-status: draft
+status: final-delivery
 created: 2026-11-12
-updated: 2026-11-14
+updated: 2026-12-07
 ---
 
 # LabBooking PRD
 
-> Vision + Features 草稿。本文继承 Product Brief v0.1 的 In Scope/Out of Scope，不修改 Product Brief。Product Brief 文件当前仍为 `status: draft`，虽项目说明称其已完成组长内容审核；该状态差异保留待团队确认。
+> **最终交付状态（2026-12-07）：** 本文作为课程 MVP 的需求交付基线，保留 Vision + Features 的历史形成过程。它不等同于真实用户验证、教师批准或所有验收条件已覆盖；已实现范围、测试版本和已知限制以 [最终审计报告](../../../../docs/final-course-audit.md)、[Decision Log](../../../../decision-log.md) 和测试证据为准。
 
 ## 0. 文档目的
 
-本 PRD 面向产品负责人、团队成员、测试负责人以及后续 Epic/Story 拆分人员。它将产品愿景、用户旅程、业务术语、按模块分组的稳定 FR、可测量 NFR、MVP 范围和开放问题连接起来。当前为 Discovery 草稿，不是最终批准文档；不包含架构设计、ADR 正文、正式 Story 或业务代码。
+本 PRD 面向产品负责人、团队成员、测试负责人以及 Epic/Story 追溯使用者。它将产品愿景、用户旅程、业务术语、按模块分组的稳定 FR、可测量 NFR、MVP 范围和开放问题连接起来。本文是最终需求交付基线，不替代架构设计、ADR 正文、Story 实施状态、测试报告、人工验收或教师批准。
 
 ## 1. Vision
 
@@ -297,7 +297,7 @@ MVP 不支持管理员代替普通用户取消预约。
 
 ## 9. Open Questions
 
-1. Product Brief `status: draft` 与项目所称“已审核”何时由团队正式统一？
+1. Product Brief 与 PRD 已作为 `final-delivery` 课程基线归档；真实用户验证、教师批准和最终课程验收仍需以独立证据确认。
 2. 上午/下午边界 08:00–12:00、13:30–17:30 是否得到实际使用者确认？
 3. 实验室实际业务时区是什么？演示环境的 `Asia/Shanghai` 是否可接受？
 4. 当天预约规则和 07:30/08:00/12:00/13:30/17:30 边界是否符合实际使用？

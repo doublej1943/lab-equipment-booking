@@ -4,20 +4,22 @@ type: architecture-spine
 purpose: build-substrate
 altitude: feature
 scope: LabBooking 系统级架构约束
-status: draft
+status: final-delivery
 created: 2026-11-16
-updated: 2026-11-17
+updated: 2026-12-07
 binds: [Auth, Devices, Bookings]
 sources:
   - ../../briefs/brief-LabBooking-2026-11-11/product-brief.md
   - ../../prds/prd-LabBooking-2026-11-12/prd.md
-  - ../../decision-log.md
+  - ../../../../decision-log.md
 companions:
   - architecture.md
   - ../../project-context.md
 ---
 
 # Architecture Spine — LabBooking
+
+> **最终交付状态（2026-12-07）：** 本文作为 Architecture 的约束索引随最终架构基线归档。其规则用于审查一致性，不单独声明功能、性能或安全测试已全部通过；R-61 技术签核和剩余风险边界见 [架构复核记录](../../../../docs/evidence/pr7-architecture-review.md) 与 [最终审计报告](../../../../docs/final-course-audit.md)。
 
 当前已批准契约；非团队评审或实现验证通过。专题一～五批准的补充已归入AD-1～8，保留原编号和职责，不新增架构决策；“来源”用于溯源，不是继续等待后文覆盖。历史过程保留Decision Log及memlog。AD为稳定约束引用，ADR为取舍记录，不互换。
 
@@ -156,7 +158,7 @@ Python 3.13；Flask/Flask-SQLAlchemy 3.1；SQLAlchemy 2.0；PostgreSQL 17；Psyc
 
 ## Deferred & Verification Status
 
-本文件已把后续批准内容归入AD-1～8，保留稳定编号/标题，不新增决策。详细字段表、Route、HTTP和18项需求责任见[Architecture](architecture.md#requirements-map)，过程见[Decision Log](../../decision-log.md)，编码规则见[Context](../../project-context.md)。每个AD内“来源”是批准溯源，不是重新开启专题。
+本文件已把后续批准内容归入AD-1～8，保留稳定编号/标题，不新增决策。详细字段表、Route、HTTP和18项需求责任见[Architecture](architecture.md#requirements-map)，过程见[Decision Log](../../../../decision-log.md)，编码规则见[Context](../../project-context.md)。每个AD内“来源”是批准溯源，不是重新开启专题。
 
 - 实际账号清单仍缺，username ASCII CHECK未批准；phone正则^1[3-9][0-9]{9}$是候选，具体PG表达/约束名称待落实，不证明真实归属。code首尾空白已由D-029收口为显式拒绝，其精确比较/非空白约束表达与编号兼容仍待核查，不自行增加字符白名单或触发器。
 - B/C待落实精确版本、兼容与环境复现、ORM加载/删除行为、迁移命名、维护权限/流程、HTTPS接入、运行容量/超时、哈希参数及NFR测量与执行证据。版本系列批准不是安装兼容通过，Service不可变不保护任意特权SQL。

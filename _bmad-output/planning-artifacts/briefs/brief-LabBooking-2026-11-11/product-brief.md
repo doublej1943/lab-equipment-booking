@@ -1,11 +1,13 @@
 ---
 title: "LabBooking Product Brief"
-status: draft
+status: final-delivery
 created: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-07
 ---
 
 # LabBooking 产品简报
+
+> **最终交付状态（2026-12-07）：** 本文是课程 MVP 的最终 Product Brief 基线。其问题场景、目标用户和部分业务假设仍源于模拟场景，未被改写为真实用户调研或教师批准；实现、测试和剩余风险的实际状态以根目录 [Decision Log](../../../../decision-log.md)、[最终审计报告](../../../../docs/final-course-audit.md) 和测试证据为准。
 
 ## Executive Summary
 

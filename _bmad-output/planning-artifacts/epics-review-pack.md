@@ -1,14 +1,16 @@
 ---
 title: LabBooking Epics / Stories 三方审核包
-status: draft
+status: archived
 owner: B
 created: 2026-11-22
-updated: 2026-11-25
+updated: 2026-12-07
 baselineCommit: b97ec56d6d4d832abcdbcdbd4c987082ed750725
 reviewStatus: pending
 ---
 
 # LabBooking Epics / Stories 三方审核包
+
+> **归档状态（2026-12-07）：** 本文保留 PR #4 的人工评审与修订过程，不将历史 `COMMENTED` 记录改写为 GitHub `APPROVED`，也不将当时“待复核/待执行”直接改写成测试通过。当前 Story/Sprint 与验证边界以 [最终审计报告](../../docs/final-course-audit.md) 为准。
 
 当前为**4个Epic、21个Story、98条AC、15 FR＋3 NFR的逐项设计追溯、11项开发准备清单**。三方已完成首轮文档评审，B于2026-11-25按意见修订并补Decision Log。A已通过对 `8bacfa7` 的架构复核，C提出的一项验收依赖已修订，待C确认；需求负责人待最终确认；未进入业务实现，不宣称依赖安装/环境复现/迁移/功能或NFR实测通过。
 
@@ -17,7 +19,7 @@ reviewStatus: pending
 1. [epics.md](epics.md)：先看基线、Epic列表和覆盖表，再读各Story范围/AC及依赖表。
 2. [requirements-traceability.md](requirements-traceability.md)：18条需求到具体Story/AC、架构附加要求、18个既定Route与授权配对。
 3. [development-readiness.md](development-readiness.md)：DP-01～11及版本/scrypt/运行配置登记、测试前门槛、B拟定输入规则。
-4. [decision-log.md](decision-log.md#epics-review-2026-11-25)：本阶段D-039～D-045及证据、取舍与状态，原日志只追加。
+4. [decision-log.md](../../decision-log.md#epics-review-2026-11-25)：本阶段D-039～D-045及证据、取舍与状态，原日志只追加。
 5. 本文件：三方真实意见、逐项处理及文档检查结果。
 
 ## 基线与证据
