@@ -30,7 +30,7 @@
 | 源码与测试 | 部分满足 | `labbooking/`、`tests/`、`migrations/`、[`test-report.md`](test-report.md)。最终独立回归只对被测提交负责，39 条复合 AC 仍为部分覆盖处置。 |
 | Decision Log | 满足（数量）；评分待教师判定 | 根目录 [`decision-log.md`](../decision-log.md) 有连续 D-001～D-045。D-017、D-019 为直接否决；D-040～D-045 为有产物落点的实质修改候选。 |
 | Retrospective | 满足 | 根目录 [`retrospective.md`](../retrospective.md)，含实验 A、风险处置、最终集成边界及成本/局限。 |
-| README 与交付材料 | 部分满足 | 根目录 [`README.md`](../README.md)、`README.docx`，三份成员 Word 交互记录在 [`LabBooking-BMAD-交互记录/`](../LabBooking-BMAD-交互记录/)。演示录屏暂缓，非已核实永久免除。 |
+| README 与交付材料 | 部分满足 | 根目录 [`README.md`](../README.md)、`README.docx`，四份成员 Word 交互记录在 [`LabBooking-BMAD-交互记录/`](../LabBooking-BMAD-交互记录/)。演示录屏暂缓，非已核实永久免除。 |
 
 ## 3. 质量、测试与风险边界
 
