@@ -130,11 +130,11 @@ if ($LASTEXITCODE -ne 0) { throw '测试出现失败' }
 | `381f2ef0ac726074dd05329e1a1f710438430ba5` | [C 集成复测](./docs/evidence/integration-381f2ef-c/C-review.md)：36/36；NFR-01 50/50；NFR-02 1000/1000，P95 39.7893 ms；另有风险用例 13/13、独立 HTTP 1/1。 | R-61 修复前集成版本；当时 A 指出架构偏差尚未关闭。 |
 | `79ea72d22dc290842c8376cf7de5c51666f1b4c0` | [C 对 R-61 修复版本的独立验收](./docs/evidence/r61-79ea72d-c/C-review.md)：全量回归 37/37；NFR-01 50/50；NFR-02 1000/1000，P95 44.8057 ms；独立 R-61 隐私专项 1/1；另有风险用例 13/13 和 HTTP 1/1。 | C 的最终独立复测版本。NFR 和专项结果均只对记录中的运行及环境负责。 |
 | `bc52e034fb04b30a3fc7edadca56b25958a0575e` | 组长提供的 PR #7 最终集成候选标识；A 的最终架构技术意见为通过，适用于该候选。 | 该候选与 `79ea72d` 的产品、测试代码及数据库迁移一致；A 未重新运行测试。不得把 `79ea72d` 的 37/37 自动归到该候选。 |
-| `f8810d7` | 组长提供的 GitHub 页面显示 PR #7 已合并 main，合并提交为该版本。 | 此信息来自组长提供的页面记录；当前 ZIP 不含 `.git`，本轮未独立执行 Git 或访问 GitHub 核验。 |
+| `f8810d7` | PR #7 的合并提交；后续课程文档 PR 已继续推进 main。 | 这是历史集成提交，不是当前 main。此次最终证据补齐审查基线为 `02a667dd4a3541e22bc0500534fedd50c55ee244`；该版本与 `79ea72d` 的 C 测试版本仍须区分。 |
 
-R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d` 的专项检查确认页面只显示当前用户资料、伪造参数无效，相关拒绝路径不加载账号展示数据。数据库运行角色仍有对 `users` 整表的 `SELECT` 权限，应用投影不等同于数据库列级隔离。A 的最终架构通过意见待正式归档，参见 [PR #7 架构复核记录](./docs/evidence/pr7-architecture-review.md)。
+R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d` 的专项检查确认页面只显示当前用户资料、伪造参数无效，相关拒绝路径不加载账号展示数据。A 已对 `79ea72d` 的修复和最终候选 `bc52e03` 出具架构技术通过意见，记录已归档于 [PR #7 架构复核记录](./docs/evidence/pr7-architecture-review.md)。数据库运行角色仍有对 `users` 整表的 `SELECT` 权限，应用投影不等同于数据库列级隔离。
 
-原追溯表共 98 条 AC，其中 59 条标为已执行、39 条为部分覆盖。收尾处置将 39 条分为 12 条针对性补测子条件、12 条静态证据、15 条已知限制待组长审定；静态核对不是实际测试，针对子条件的补测也不代表整条复合 AC 全覆盖。详情见 [测试追溯](./docs/test-traceability.md) 和 [部分覆盖 AC 风险处置](./docs/closeout-ac-risk.md)。
+原追溯表共 98 条 AC，其中 59 条标为已执行、39 条为部分覆盖。收尾处置将 39 条分为 12 条针对性补测子条件、12 条静态证据、15 条已知限制；组长已接受这些课程 MVP 范围内的剩余风险。静态核对不是实际测试，针对子条件的补测也不代表整条复合 AC 全覆盖。详情见 [测试追溯](./docs/test-traceability.md) 和 [部分覆盖 AC 风险处置](./docs/closeout-ac-risk.md)。
 
 最新 Sprint 文件记录 4 个 Epic 均为 `in-progress`；21 个 Story 中 3.8、4.5 为 `done`，其余 19 个为 `review`。这表示课程交付状态仍需人工审定，不等于生产上线许可。
 
@@ -154,7 +154,10 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 | Retrospective | [`retrospective.md`](./retrospective.md) | 已追加 2026-12-06 组长风险处置与最终状态；组长亲自运行系统后的最终验收仍待确认。 |
 | Word README | [`README.docx`](./README.docx) | BMAD 交互过程、团队分工、人工决策案例、项目文件结构及 PPT 作业核查。 |
 | README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行与测试；Word 说明 BMAD 交互过程、人工决策与最终文件结构。演示录屏暂缓制作，不作为本轮整改项。 |
-| 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | 组长、A、B、C 四份原始 Word 交互记录，另有阶段会话 Markdown；文件内容未在本轮改写。 |
+| 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | 组长、A、B、C 四份原始 Word 交互记录；成员归属见下方团队分工表。 |
+| 组长阶段会话 | [`leader-sessions/`](./LabBooking-BMAD-交互记录/leader-sessions/) | 5 份 Markdown 原始整理材料：[Product Brief](./LabBooking-BMAD-交互记录/leader-sessions/2026-11-11-product-brief-session.md)、[PRD 评审](./LabBooking-BMAD-交互记录/leader-sessions/2026-11-12-prd-review-and-test-acceptance-session.md)、[历史与证据](./LabBooking-BMAD-交互记录/leader-sessions/2026-12-06-conversation-history-and-evidence.md)、[PRD Discovery 与评审](./LabBooking-BMAD-交互记录/leader-sessions/2026-12-06-prd-discovery-and-review.md)、[交互过程记录](./LabBooking-BMAD-交互记录/leader-sessions/LabBooking_组长_BMAD智能体交互过程记录.md)。 |
+| 原始交互截图 | [`evidence/`](./evidence/) | 23 张按原始哈希文件名保存的课程交互截图；原文件未改写。 |
+| Sprint 历史归档 | [`docs/evidence/b-sprint-806d393/history/`](./docs/evidence/b-sprint-806d393/history/) | 历史快照保持原样；其所在目录中的旧相对链接可能无法在当前主线根目录解析，当前正式定位见下方“历史 Sprint 归档路径索引”。 |
 
 实验 B 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
 
@@ -174,10 +177,21 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 
 | 角色 | 负责范围 | 成员 |
 |---|---|---|
-| 组长 | Product Brief、PRD、产品决策、Decision Log、最终交付 | 金晶 |
-| A | Architecture、ADR、Project Context、架构审核 | 刘燕玲 |
-| B | Epic、Story、系统开发、Sprint、CI、最终集成 | 陈衍杰 |
-| C | 测试、NFR 验证、实验 A、独立复测及复盘 | 朱乃哲 |
+| 组长 | Product Brief、PRD、产品决策、Decision Log、最终交付 | 金晶（2601020001） |
+| A | Architecture、ADR、Project Context、架构审核 | 刘燕玲（2601020034） |
+| B | Epic、Story、系统开发、Sprint、CI、最终集成 | 陈衍杰（2601020030） |
+| C | 测试、NFR 验证、实验 A、独立复测及复盘 | 朱乃哲（2601020016） |
+
+### 历史 Sprint 归档路径索引
+
+`docs/evidence/b-sprint-806d393/` 中的交接文件保留历史相对链接，不改写快照。若历史副本中的相对链接无法解析，请使用当前主线位置：
+
+- Epic/Story：[`_bmad-output/planning-artifacts/epics.md`](./_bmad-output/planning-artifacts/epics.md)
+- 开发运行说明：[`docs/development-runtime.md`](./docs/development-runtime.md)
+- 当前 Sprint 状态：[`sprint-status.yaml`](./_bmad-output/implementation-artifacts/sprint-status.yaml)
+- 状态交接与过程记录：[`sprint-handoff.md`](./_bmad-output/implementation-artifacts/sprint-handoff.md)、[`sprint-records-for-c.md`](./_bmad-output/implementation-artifacts/sprint-records-for-c.md)
+- 历史状态快照：[`15abe00`](./docs/evidence/b-sprint-806d393/history/sprint-status-15abe00.yaml)、[`7ca412e`](./docs/evidence/b-sprint-806d393/history/sprint-status-7ca412e.yaml)
+- B 原始自测归档：[`b-selftest-8acb1d8.zip`](./_bmad-output/implementation-artifacts/b-selftest-8acb1d8.zip)
 
 ## 人机决策日志评分口径说明
 
@@ -192,7 +206,7 @@ Decision Log 共 D-001 至 D-045（45 条），超过 PPT 的 15 条记录要求
 
 项目记录显示，团队在需求、架构、Story、实现和测试材料中使用过 AI 辅助；产品范围、人工决策、代码审查、测试判定和风险处置仍由团队成员负责。可追溯的过程摘要见 [Decision Log](./decision-log.md)、阶段审核记录和各项证据报告。未归档的 AI 原始会话不在此补写。
 
-项目整体使用的 AI 模型及版本尚未完整核实，待组长补充。实验 A 的报告单独记录 X/Y 会话使用 `gpt-6.2-sol / xhigh`；该记录不代表项目其他阶段的模型版本。
+项目使用 BMAD Method 6.12.4 提供结构化工作流。Codex 用于执行 BMAD 工作流、读取项目文件、生成或定向修改产物，并协助验证、测试和集成；ChatGPT 用于需求分析、方案审核、完善任务提示和项目管理；DeepSeek 提供补充分析视角和备选建议。实验 A 原始记录明确 X/Y 会话使用 `gpt-6.2-sol / xhigh`。其他历史阶段的精确模型 ID/版本未完整保存，不在此推测或外推。
 
 ## 已知限制与交付状态
 
@@ -200,7 +214,7 @@ Decision Log 共 D-001 至 D-045（45 条），超过 PPT 的 15 条记录要求
 - 数据库运行角色对 `users` 整表的 SELECT 权限仍在；不得将应用层字段投影描述为数据库列级权限。
 - 39 条部分覆盖 AC 未全部通过；证据分类与处置见风险清单。
 - Product Brief、PRD、Architecture、Epic/Story、Project Context 与追溯表已定为 `final-delivery` 课程交付基线；这一文档状态不等同于真实用户验证、教师批准或所有 AC 全覆盖。
-- 最终候选 `bc52e03`、C 独立复测提交 `79ea72d` 和合并后的 main `f8810d7` 是不同版本。PR #7 已合并的状态来自组长提供的 GitHub 页面；不把 `79ea72d` 的测试结果自动归到最终候选或合并后的 main。
+- 最终候选 `bc52e03`、C 独立复测提交 `79ea72d`、PR #7 合并提交 `f8810d7` 和后续文档更新后的 main 是不同版本。`79ea72d` 的测试结果不自动归到最终候选或后续 main。
 - 实验 B 不在本轮范围；演示录屏暂缓制作，二者均不替代教师后续的正式提交要求。真实数据导入、外部生产部署及生产上线审批不属于已验证交付。
 
-**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对最终候选的架构技术意见为通过，组长已于 2026-12-06 接受课程 MVP 剩余风险，PR #7 已按组长提供记录合并至 main（`f8810d7`）。实验 B 不在本轮范围，演示录屏暂缓制作；两项安排均不替代教师后续的正式提交要求。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。
+**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对 R-61 修复及最终候选的架构技术通过意见已归档，组长已于 2026-12-06 接受课程 MVP 剩余风险。PR #7 的合并提交为历史提交 `f8810d7`，最新 main 以 GitHub 当前分支为准。实验 B 不在本轮范围，演示录屏暂缓制作；两项安排均不替代教师后续的正式提交要求。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。
