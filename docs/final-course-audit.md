@@ -30,7 +30,7 @@
 | 源码与测试 | 部分满足 | `labbooking/`、`tests/`、`migrations/`、[`test-report.md`](test-report.md)。最终独立回归只对被测提交负责，39 条复合 AC 仍为部分覆盖处置。 |
 | Decision Log | 满足（数量）；评分待教师判定 | 根目录 [`decision-log.md`](../decision-log.md) 有连续 D-001～D-045。D-017、D-019 为直接否决；D-040～D-045 为有产物落点的实质修改候选。 |
 | Retrospective | 满足 | 根目录 [`retrospective.md`](../retrospective.md)，含实验 A、风险处置、最终集成边界及成本/局限。 |
-| README 与交付材料 | 部分满足 | 根目录 [`README.md`](../README.md)、`README.docx`，四份成员 Word 交互记录在 [`LabBooking-BMAD-交互记录/`](../LabBooking-BMAD-交互记录/)。演示录屏暂缓，非已核实永久免除。 |
+| README 与交付材料 | 已齐备；课程评分待教师判定 | 根目录 [`README.md`](../README.md)、`README.docx`、四份成员交互记录和 [`LabBooking-系统演示视频.zip`](../LabBooking-系统演示视频.zip) 已提供；README 含仓库 ZIP 下载入口及 Releases 备用入口。 |
 
 ## 3. 质量、测试与风险边界
 
@@ -84,8 +84,9 @@
 1. 将可交付的核心规划工件标为 `final-delivery`，并增加不等于教师批准、生产就绪或全量 AC 覆盖的导读。
 2. 将 `development-readiness.md` 与 `epics-review-pack.md` 标为 `archived`，以免历史过程材料被误读为当前结论。
 3. 修复根目录 `decision-log.md` 中 10 条指向 `epics.md`、`requirements-traceability.md`、`development-readiness.md` 的失效相对链接。
-4. 更新 README 的规划产物状态、成员交互记录导航及“实验 B / 演示录屏”措辞：实验 B 不在本轮范围，录屏暂缓而非声称永久免除。
+4. 更新 README 的规划产物状态、成员交互记录导航、实验 B 范围说明及已完成的系统演示视频下载入口。
 5. 新增本审计报告。
+6. 将已完成的系统演示视频 ZIP 放入仓库根目录，在 README.md 和 README.docx 提供下载定位，并保留 GitHub Releases 备用入口。
 
 ## 10. 尚未满足、未核实或暂缓
 
@@ -96,7 +97,7 @@
 | 15 条已知限制 AC 与 12 条静态证据 | 部分满足 | 不得声称 98 AC 全覆盖。 |
 | 19 Story review、4 Epic in-progress | 部分满足 | 不改写状态；课程最终验收仍需组长判断。 |
 | M1–M4 课程系统/教师验收 | 未核实 | 不得声称已经通过里程碑。 |
-| 演示录屏 | 暂缓 | 不作为本轮整改；最终是否需要以教师/课程平台要求为准。 |
+| 演示视频 | 已完成 | ZIP 位于仓库根目录，README.md 提供相对链接，GitHub Releases 保留备用下载入口。 |
 | 实验 B | 不适用 | 本轮明确不开展。 |
 | 组长亲自运行系统后的人工验收 | 未完成 | 是，阻断“最终系统验收通过”的宣称。 |
 

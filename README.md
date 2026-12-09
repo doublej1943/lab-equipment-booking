@@ -4,6 +4,10 @@ LabBooking 是一套面向实验室学生、研究人员和管理员的设备预
 
 > 本 README 是课程 MVP 的当前交付说明。测试结论均绑定到对应的被测版本；39 条部分覆盖 AC 按风险清单分类，组长已于 2026-12-06 接受本次课程范围内的剩余风险。课程 MVP 的交付状态不代表生产上线许可。
 
+## 系统演示视频
+
+LabBooking 系统演示已录制并打包。可直接下载仓库根目录的 [LabBooking-系统演示视频.zip](./LabBooking-系统演示视频.zip)（ZIP 内为 MP4）；如需备用下载，请访问 [GitHub Releases](https://github.com/doublej1943/lab-equipment-booking/releases)。
+
 ## 项目范围
 
 普通用户可以登录、查询设备和 AM/PM 时段、创建预约、查看本人记录，以及在预约开始前取消本人预约。管理员可以新增和编辑设备、启用或停用设备、查询预约，并查看停用设备影响的未来预约以便线下协调。
@@ -153,7 +157,7 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 | Decision Log | [`decision-log.md`](./decision-log.md) | D-001 至 D-045；D-017、D-019 为 2 条有证据的 AI 建议否决；D-040～D-045 为 6 条有证据的 AI 输出实质修改；合计 8 条批判性介入案例。 |
 | Retrospective | [`retrospective.md`](./retrospective.md) | 已追加 2026-12-06 组长风险处置与最终状态；组长亲自运行系统后的最终验收仍待确认。 |
 | Word README | [`README.docx`](./README.docx) | BMAD 交互过程、团队分工、人工决策案例、项目文件结构及 PPT 作业核查。 |
-| README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行与测试；Word 说明 BMAD 交互过程、人工决策与最终文件结构。演示录屏暂缓制作，不作为本轮整改项。 |
+| README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行、测试及演示视频下载；Word 说明 BMAD 交互过程、人工决策与最终文件结构。 |
 | 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | 组长、A、B、C 四份原始 Word 交互记录；成员归属见下方团队分工表。 |
 | 组长阶段会话 | [`leader-sessions/`](./LabBooking-BMAD-交互记录/leader-sessions/) | 5 份 Markdown 原始整理材料：[Product Brief](./LabBooking-BMAD-交互记录/leader-sessions/2026-11-11-product-brief-session.md)、[PRD 评审](./LabBooking-BMAD-交互记录/leader-sessions/2026-11-12-prd-review-and-test-acceptance-session.md)、[历史与证据](./LabBooking-BMAD-交互记录/leader-sessions/2026-12-06-conversation-history-and-evidence.md)、[PRD Discovery 与评审](./LabBooking-BMAD-交互记录/leader-sessions/2026-12-06-prd-discovery-and-review.md)、[交互过程记录](./LabBooking-BMAD-交互记录/leader-sessions/LabBooking_组长_BMAD智能体交互过程记录.md)。 |
 | 原始交互截图 | [`evidence/`](./evidence/) | 23 张按原始哈希文件名保存的课程交互截图；原文件未改写。 |
@@ -164,7 +168,7 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 ## 本轮课程交付范围说明
 
 - **实验 B：** 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
-- **演示录屏：** 暂缓制作，不纳入本轮整改或验收结论；是否需要在最终课程提交时提供，仍以教师或课程平台的正式要求为准。
+- **演示视频：** 已完成录制并打包为仓库根目录 [`LabBooking-系统演示视频.zip`](./LabBooking-系统演示视频.zip)；GitHub Releases 保留为备用下载入口。
 - 本说明记录团队提供的最新教师口径；当前 ZIP 不含教师书面通知附件，不声称存在未提供的书面证明。
 
 ## 实验 A 与真实环境边界
@@ -215,6 +219,6 @@ Decision Log 共 D-001 至 D-045（45 条），超过 PPT 的 15 条记录要求
 - 39 条部分覆盖 AC 未全部通过；证据分类与处置见风险清单。
 - Product Brief、PRD、Architecture、Epic/Story、Project Context 与追溯表已定为 `final-delivery` 课程交付基线；这一文档状态不等同于真实用户验证、教师批准或所有 AC 全覆盖。
 - 最终候选 `bc52e03`、C 独立复测提交 `79ea72d`、PR #7 合并提交 `f8810d7` 和后续文档更新后的 main 是不同版本。`79ea72d` 的测试结果不自动归到最终候选或后续 main。
-- 实验 B 不在本轮范围；演示录屏暂缓制作，二者均不替代教师后续的正式提交要求。真实数据导入、外部生产部署及生产上线审批不属于已验证交付。
+- 实验 B 不在本轮范围；演示视频已录制并打包纳入课程交付，Releases 仍作为备用下载入口。两者均不替代教师后续的正式提交要求。
 
-**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对 R-61 修复及最终候选的架构技术通过意见已归档，组长已于 2026-12-06 接受课程 MVP 剩余风险。PR #7 的合并提交为历史提交 `f8810d7`，最新 main 以 GitHub 当前分支为准。实验 B 不在本轮范围，演示录屏暂缓制作；两项安排均不替代教师后续的正式提交要求。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。
+**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对 R-61 修复及最终候选的架构技术通过意见已归档，组长已于 2026-12-06 接受课程 MVP 剩余风险。PR #7 的合并提交为历史提交 `f8810d7`，最新 main 以 GitHub 当前分支为准。实验 B 不在本轮范围；演示视频 ZIP 已纳入仓库根目录并提供 Releases 备用入口，实验安排及视频交付均不替代教师对其他课程要求的正式判定。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。
