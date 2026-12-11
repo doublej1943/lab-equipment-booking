@@ -140,7 +140,7 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 
 原追溯表共 98 条 AC，其中 59 条标为已执行、39 条为部分覆盖。收尾处置将 39 条分为 12 条针对性补测子条件、12 条静态证据、15 条已知限制；组长已接受这些课程 MVP 范围内的剩余风险。静态核对不是实际测试，针对子条件的补测也不代表整条复合 AC 全覆盖。详情见 [测试追溯](./docs/test-traceability.md) 和 [部分覆盖 AC 风险处置](./docs/closeout-ac-risk.md)。
 
-最新 Sprint 文件记录 4 个 Epic 均为 `in-progress`；21 个 Story 中 3.8、4.5 为 `done`，其余 19 个为 `review`。这表示课程交付状态仍需人工审定，不等于生产上线许可。
+金晶于 2026-12-06 接受课程 MVP 的既有剩余风险，并于 2026-12-10 在 [D-046](./decision-log.md#d-046) 作出管理性结项决定。课程 MVP 已完成交付并管理性结项。[Sprint 技术状态](./_bmad-output/implementation-artifacts/sprint-status.yaml) 按 Definition of Done 的 AC、PostgreSQL 集成验证和代码审核要求记录：Story 3.8、4.5 为 `done`，其余 19 个 Story 为 `review`，4 个 Epic 为 `in-progress`。
 
 ## BMAD 课程交付物索引
 
@@ -152,10 +152,10 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 | Architecture Spine | [`ARCHITECTURE-SPINE.md`](./_bmad-output/planning-artifacts/architecture/architecture-LabBooking-2026-11-16/ARCHITECTURE-SPINE.md) | 架构约束索引。 |
 | Epics 和 Stories | [`epics.md`](./_bmad-output/planning-artifacts/epics.md) | 4 Epic、21 Story、98 AC；Story 内容集中在 Epics 文档。 |
 | Project Context | [`project-context.md`](./_bmad-output/planning-artifacts/project-context.md) | 最终实现规则基线；历史开放风险保留。 |
-| Sprint 状态 | [`sprint-status.yaml`](./_bmad-output/implementation-artifacts/sprint-status.yaml) | 2 done、19 review；4 Epic in-progress。 |
+| Sprint 状态 | [`sprint-status.yaml`](./_bmad-output/implementation-artifacts/sprint-status.yaml) | 技术状态为 2 个 Story `done`、19 个 Story `review`、4 个 Epic `in-progress`。课程 MVP 已完成交付并管理性结项。 |
 | 源码和测试 | [`labbooking/`](./labbooking/)、[`tests/`](./tests/)、[`migrations/`](./migrations/) | 见上述版本绑定的报告和原始证据。 |
-| Decision Log | [`decision-log.md`](./decision-log.md) | D-001 至 D-045；D-017、D-019 为 2 条有证据的 AI 建议否决；D-040～D-045 为 6 条有证据的 AI 输出实质修改；合计 8 条批判性介入案例。 |
-| Retrospective | [`retrospective.md`](./retrospective.md) | 已追加 2026-12-06 组长风险处置与最终状态；组长亲自运行系统后的最终验收仍待确认。 |
+| Decision Log | [`decision-log.md`](./decision-log.md) | D-001 至 D-046，共 46 条记录。其中 D-017、D-019 记录 2 次 AI 建议否决，D-040 至 D-045 记录 6 次 AI 输出实质修改，合计 8 条有证据的批判性介入。 |
+| Retrospective | [`retrospective.md`](./retrospective.md) | 已追加风险处置、组长本机运行验证及 2026-12-10 管理性结项说明。 |
 | Word README | [`README.docx`](./README.docx) | BMAD 交互过程、团队分工、人工决策案例、项目文件结构及 PPT 作业核查。 |
 | README 文档 | [`README.md`](./README.md)、[`README.docx`](./README.docx) | Markdown 说明运行、测试及演示视频下载；Word 说明 BMAD 交互过程、人工决策与最终文件结构。 |
 | 成员交互记录 | [`LabBooking-BMAD-交互记录/`](./LabBooking-BMAD-交互记录/) | 组长、A、B、C 四份原始 Word 交互记录；成员归属见下方团队分工表。 |
@@ -163,12 +163,10 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 | 原始交互截图 | [`evidence/`](./evidence/) | 23 张按原始哈希文件名保存的课程交互截图；原文件未改写。 |
 | Sprint 历史归档 | [`docs/evidence/b-sprint-806d393/history/`](./docs/evidence/b-sprint-806d393/history/) | 历史快照保持原样；其所在目录中的旧相对链接可能无法在当前主线根目录解析，当前正式定位见下方“历史 Sprint 归档路径索引”。 |
 
-实验 B 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
-
 ## 本轮课程交付范围说明
 
 - **实验 B：** 不在本轮课程交付和整改范围内；不开展变更注入实验，也不将其记为本轮缺项。该范围安排不替代未归档的教师书面通知。
-- **演示视频：** 已完成录制并打包为仓库根目录 [`LabBooking-系统演示视频.zip`](./LabBooking-系统演示视频.zip)；GitHub Releases 保留为备用下载入口。
+- **演示视频：** 金晶在本人 Windows 电脑上完成部署、登录和功能操作后录制演示，经 [PR #12](https://github.com/doublej1943/lab-equipment-booking/pull/12) 合并至仓库根目录的 [`LabBooking-系统演示视频.zip`](./LabBooking-系统演示视频.zip)。[GitHub Releases](https://github.com/doublej1943/lab-equipment-booking/releases) 提供备用下载入口。
 - 本说明记录团队提供的最新教师口径；当前 ZIP 不含教师书面通知附件，不声称存在未提供的书面证明。
 
 ## 实验 A 与真实环境边界
@@ -181,9 +179,9 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 
 | 角色 | 负责范围 | 成员 |
 |---|---|---|
-| 组长 | Product Brief、PRD、产品决策、Decision Log、最终交付 | 金晶（2601020001） |
+| 组长 | 项目统筹、课程要求分析、选题与任务分配，初始化 BMAD 环境并建立 GitHub 仓库。负责 Product Brief、PRD、需求规划及产品范围与业务规则决策，组织跨阶段评审与交接，审核开发成果、需求追溯、验收标准、测试报告、实验结果和剩余风险，协调独立复测与架构签核。多次对照课程 PPT 开展交付审计并组织整改，定稿规划材料，补齐文档与链接，归档历史证据并汇总四位成员的 BMAD 交互记录。解决本人 Windows/Conda 部署中的网络与兼容问题，完成依赖校验、PostgreSQL 配置及迁移、Waitress 启动、登录操作与演示录制。负责视频打包、Release 发布、根目录提交与文档同步，管理分支、增量提交、PR 审核、CI 检查和交付合并，整合 README.md、README.docx、最终审计报告及其他材料并检查交付包完整性。 | 金晶（2601020001） |
 | A | Architecture、ADR、Project Context、架构审核 | 刘燕玲（2601020034） |
-| B | Epic、Story、系统开发、Sprint、CI、最终集成 | 陈衍杰（2601020030） |
+| B | Epic、Story、系统开发、Sprint、CI、业务代码的最终技术集成 | 陈衍杰（2601020030） |
 | C | 测试、NFR 验证、实验 A、独立复测及复盘 | 朱乃哲（2601020016） |
 
 ### 历史 Sprint 归档路径索引
@@ -199,7 +197,7 @@ R-61 修复涉及统一 HTTP 认证入口和设备目录路由；C 对 `79ea72d`
 
 ## 人机决策日志评分口径说明
 
-Decision Log 共 D-001 至 D-045（45 条），超过 PPT 的 15 条记录要求。经逐条核对原始 AI 初稿、人工评审意见及实际产物修改落点，本项目将以下记录认定为有证据的批判性人机介入：
+Decision Log 共 D-001 至 D-046（46 条），超过 PPT 的 15 条记录要求。经逐条核对原始 AI 初稿、人工评审意见及实际产物修改落点，本项目将以下记录认定为有证据的批判性人机介入：
 
 - **AI 建议否决 2 条：** D-017（否决原生 SQLAlchemy + Session 工厂方案，改用 Flask-SQLAlchemy）；D-019（否决创建端互斥排队方向，改为共享锁创建与设备停用直接 UPDATE 的协调方案）。
 - **AI 输出实质修改 6 条：** D-040（分页 page/page_size 校验边界）；D-041（业务预检查与数据库唯一索引异常转换边界）；D-042（纠正 SM-02 指标映射并补齐 UJ/SM 到 E2E 的追溯）；D-043（提交结果未知时的用户提示与 GET 核查路径）；D-044（新增跨预约开始时刻的正向验收条件）；D-045（澄清合成资料可用于课程演示、开发和自动化，真实资料仅用于按需导入）。
@@ -221,4 +219,4 @@ Decision Log 共 D-001 至 D-045（45 条），超过 PPT 的 15 条记录要求
 - 最终候选 `bc52e03`、C 独立复测提交 `79ea72d`、PR #7 合并提交 `f8810d7` 和后续文档更新后的 main 是不同版本。`79ea72d` 的测试结果不自动归到最终候选或后续 main。
 - 实验 B 不在本轮范围；演示视频已录制并打包纳入课程交付，Releases 仍作为备用下载入口。两者均不替代教师后续的正式提交要求。
 
-**当前交付状态：** 主要源码、测试、课程文档及证据已形成；A 对 R-61 修复及最终候选的架构技术通过意见已归档，组长已于 2026-12-06 接受课程 MVP 剩余风险。PR #7 的合并提交为历史提交 `f8810d7`，最新 main 以 GitHub 当前分支为准。实验 B 不在本轮范围；演示视频 ZIP 已纳入仓库根目录并提供 Releases 备用入口，实验安排及视频交付均不替代教师对其他课程要求的正式判定。Sprint 状态仍为 2 个 Story `done`、19 个 `review`、4 个 Epic `in-progress`；组长亲自运行系统后的最终验收仍待确认，不宣称生产就绪。
+**当前交付状态：** 课程 MVP 已完成交付，并于 2026-12-10 按 D-046 管理性结项。A 的架构签核、C 的独立复测、组长本机部署和演示记录见[最终课程审计报告](./docs/final-course-audit.md)。技术状态为 Story 3.8 和 4.5 `done`、其余 19 个 Story `review`、4 个 Epic `in-progress`。98 条 AC 保留 59 条已执行、12 条针对性补测、12 条静态证据和 15 条已知限制的覆盖分类。全量业务验收、教师验收与生产批准仍无完成证据。
